@@ -38,7 +38,8 @@ def run_command(args: argparse.Namespace) -> None:
         writer.writeheader()
         writer.writerows(rows)
 
-    summary = {"config": vars(args), "models": {}}
+    config = {key: value for key, value in vars(args).items() if key != "func"}
+    summary = {"config": config, "models": {}}
     for name in ("real", "complex"):
         model_rows = [row for row in rows if row["model"] == name]
         summary["models"][name] = {}
@@ -52,7 +53,7 @@ def run_command(args: argparse.Namespace) -> None:
     with (output / "summary.json").open("w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)
     with (output / "config.json").open("w", encoding="utf-8") as handle:
-        json.dump(vars(args), handle, indent=2)
+        json.dump(config, handle, indent=2)
     print(f"\\nSaved results to {output.resolve()}")
 
 
