@@ -100,6 +100,6 @@ The first benchmark is CPU-friendly and should run in a notebook or local Python
 
 ## Status
 
-<badge>Research scaffold — pilot implementation</badge>
+**Status:** Pilot research scaffold
 
 No performance claims are made until experiments have been executed and independently checked.
