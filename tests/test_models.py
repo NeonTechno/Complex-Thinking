@@ -33,3 +33,20 @@ def test_metrics_are_finite_and_bounded():
     assert 0.0 <= result["accuracy"] <= 1.0
     assert result["nll"] >= 0.0
     assert 0.0 <= result["ece"] <= 1.0
+
+
+def test_training_smoke_run():
+    from complex_thinking.experiment import run_one
+
+    result = run_one(
+        model_name="complex",
+        seed=7,
+        epochs=2,
+        width=4,
+        n_samples=80,
+        train_noise=0.1,
+        test_noise=0.2,
+    )
+    assert result["model"] == "complex"
+    assert 0.0 <= result["accuracy"] <= 1.0
+    assert result["parameters"] > 0
