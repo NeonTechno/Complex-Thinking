@@ -8,8 +8,13 @@ __pycache__/
 .env
 .env.*
 !.env.example
-results/
+results/**
+!results/**/
+!results/**/*.csv
+!results/**/*.json
+!results/**/*.md
 checkpoints/
 *.pt
 *.pth
+src/complex_thinking.egg-info/
 .DS_Store

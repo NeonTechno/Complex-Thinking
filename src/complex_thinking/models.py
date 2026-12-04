@@ -1,22 +1,56 @@
 """Real-valued and complex-valued neural network baselines."""
 
+import math
+
 import torch
 from torch import nn
 
 
 class ComplexLinear(nn.Module):
-    """A complex affine layer implemented with real-valued parameters."""
+    """Complex affine layer z -> W z + b with real-valued parameters.
 
-    def __init__(self, in_features: int, out_features: int) -> None:
+    The weight is stored as separate real and imaginary parts so that all
+    optimiser state remains real. ``param_mode="polar"`` instead stores a
+    magnitude and a phase per entry and reconstructs W = m * exp(i theta) on
+    every forward pass.
+    """
+
+    def __init__(
+        self, in_features: int, out_features: int, param_mode: str = "cartesian"
+    ) -> None:
         super().__init__()
-        self.real = nn.Linear(in_features, out_features)
-        self.imag = nn.Linear(in_features, out_features)
+        if param_mode not in ("cartesian", "polar"):
+            raise ValueError(f"Unknown param_mode: {param_mode}")
+        self.param_mode = param_mode
+        if param_mode == "cartesian":
+            self.real = nn.Linear(in_features, out_features, bias=False)
+            self.imag = nn.Linear(in_features, out_features, bias=False)
+        else:
+            scale = 1.0 / math.sqrt(in_features)
+            self.weight_magnitude = nn.Parameter(
+                torch.empty(out_features, in_features).uniform_(0.0, scale)
+            )
+            self.weight_phase = nn.Parameter(
+                torch.empty(out_features, in_features).uniform_(-math.pi, math.pi)
+            )
+        self.bias_real = nn.Parameter(torch.zeros(out_features))
+        self.bias_imag = nn.Parameter(torch.zeros(out_features))
+
+    def weight(self) -> torch.Tensor:
+        if self.param_mode == "cartesian":
+            return torch.complex(self.real.weight, self.imag.weight)
+        return torch.polar(self.weight_magnitude, self.weight_phase)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if not torch.is_complex(x):
             raise TypeError("ComplexLinear expects a complex-valued input tensor.")
-        real = self.real(x.real) - self.imag(x.imag)
-        imag = self.real(x.imag) + self.imag(x.real)
+        weight = self.weight()
+        real = torch.nn.functional.linear(x.real, weight.real, self.bias_real) - (
+            torch.nn.functional.linear(x.imag, weight.imag)
+        )
+        imag = torch.nn.functional.linear(x.imag, weight.real) + (
+            torch.nn.functional.linear(x.real, weight.imag, self.bias_imag)
+        )
         return torch.complex(real, imag)
 
 
@@ -34,39 +68,182 @@ class ModReLU(nn.Module):
         return z * scale
 
 
-class ComplexMLP(nn.Module):
-    """Two-dimensional real input mapped into a complex latent representation."""
+class Cardioid(nn.Module):
+    """Cardioid activation: phase preserved, magnitude mapped to (1 + cos r) / 2."""
 
-    def __init__(self, width: int = 32, num_classes: int = 2) -> None:
+    def __init__(self, eps: float = 1e-8) -> None:
         super().__init__()
-        self.layer1 = ComplexLinear(1, width)
-        self.activation1 = ModReLU(width)
-        self.layer2 = ComplexLinear(width, width)
-        self.activation2 = ModReLU(width)
-        self.classifier = nn.Linear(2 * width, num_classes)
+        self.eps = eps
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        if x.ndim != 2 or x.shape[1] != 2:
-            raise ValueError("Expected input with shape [batch, 2].")
-        z = torch.complex(x[:, :1], x[:, 1:2])
-        z = self.activation1(self.layer1(z))
-        z = self.activation2(self.layer2(z))
-        features = torch.cat((z.real, z.imag), dim=-1)
+    def forward(self, z: torch.Tensor) -> torch.Tensor:
+        magnitude = torch.abs(z)
+        unit = z / (magnitude + self.eps)
+        return unit * (1.0 + torch.cos(magnitude)) / 2.0
+
+
+class SplitReLU(nn.Module):
+    """Elementwise ReLU applied independently to real and imaginary parts."""
+
+    def __init__(self, features: int = 0, eps: float = 1e-8) -> None:
+        super().__init__()
+
+    def forward(self, z: torch.Tensor) -> torch.Tensor:
+        return torch.complex(torch.relu(z.real), torch.relu(z.imag))
+
+
+ACTIVATIONS = {"modrelu": ModReLU, "cardioid": Cardioid, "split_relu": SplitReLU}
+
+FEATURE_ENCODINGS = ("cartesian", "polar", "polar_cossin", "magnitude", "phase")
+INPUT_ENCODINGS = ("cartesian", "polar", "magnitude")
+PHASE_ABLATIONS = ("keep", "zero", "random", "shuffle")
+
+
+def _apply_phase_ablation(
+    z: torch.Tensor, mode: str, generator: torch.Generator | None = None
+) -> torch.Tensor:
+    if mode == "keep":
+        return z
+    magnitude = torch.abs(z)
+    if mode == "zero":
+        return magnitude.to(torch.cfloat)
+    if mode == "random":
+        batch = z.shape[0]
+        phase = torch.rand(batch, 1, generator=generator, device=z.device) * 2 * math.pi
+        return magnitude * torch.exp(1j * phase).to(torch.cfloat)
+    if mode == "shuffle":
+        phase = torch.angle(z)
+        permuted = phase[torch.randperm(phase.shape[0], generator=generator)]
+        return magnitude * torch.exp(1j * permuted).to(torch.cfloat)
+    raise ValueError(f"Unknown phase ablation: {mode}")
+
+
+def complex_to_features(z: torch.Tensor, encoding: str) -> torch.Tensor:
+    if encoding == "cartesian":
+        return torch.cat((z.real, z.imag), dim=-1)
+    if encoding == "polar":
+        return torch.cat((torch.log1p(torch.abs(z)), torch.angle(z)), dim=-1)
+    if encoding == "polar_cossin":
+        return torch.cat(
+            (
+                torch.log1p(torch.abs(z)),
+                torch.cos(torch.angle(z)),
+                torch.sin(torch.angle(z)),
+            ),
+            dim=-1,
+        )
+    if encoding == "magnitude":
+        return torch.log1p(torch.abs(z))
+    if encoding == "phase":
+        angle = torch.angle(z)
+        return torch.cat((torch.cos(angle), torch.sin(angle)), dim=-1)
+    raise ValueError(f"Unknown feature encoding: {encoding}")
+
+
+def feature_dim(encoding: str, width: int) -> int:
+    return {
+        "cartesian": 2 * width,
+        "polar": 2 * width,
+        "polar_cossin": 3 * width,
+        "magnitude": width,
+        "phase": 2 * width,
+    }[encoding]
+
+
+class ComplexMLP(nn.Module):
+    """Complex-valued MLP for real-valued inputs grouped into complex pairs.
+
+    ``in_features`` real inputs are grouped into ``in_features // 2`` complex
+    numbers. Input encoding, phase ablations, complex activation, hidden
+    parameterisation and readout encoding are all configurable so that
+    phase-ablated controls share the architecture and training budget.
+    """
+
+    def __init__(
+        self,
+        width: int = 32,
+        num_classes: int = 2,
+        in_features: int = 2,
+        depth: int = 2,
+        input_encoding: str = "cartesian",
+        input_phase: str = "keep",
+        feature_encoding: str = "cartesian",
+        activation: str = "modrelu",
+        param_mode: str = "cartesian",
+    ) -> None:
+        super().__init__()
+        if in_features % 2 != 0:
+            raise ValueError("in_features must be even to form complex pairs.")
+        if input_encoding not in INPUT_ENCODINGS:
+            raise ValueError(f"Unknown input_encoding: {input_encoding}")
+        if input_phase not in PHASE_ABLATIONS:
+            raise ValueError(f"Unknown input_phase: {input_phase}")
+        if feature_encoding not in FEATURE_ENCODINGS:
+            raise ValueError(f"Unknown feature_encoding: {feature_encoding}")
+        if activation not in ACTIVATIONS:
+            raise ValueError(f"Unknown activation: {activation}")
+        self.input_encoding = input_encoding
+        self.input_phase = input_phase
+        self.feature_encoding = feature_encoding
+        self.in_features = in_features
+
+        n_complex = in_features // 2
+        layers: list[nn.Module] = []
+        current = n_complex
+        for _ in range(depth):
+            layers.append(ComplexLinear(current, width, param_mode=param_mode))
+            layers.append(ACTIVATIONS[activation](width))
+            current = width
+        self.layers = nn.Sequential(*layers)
+        self.classifier = nn.Linear(feature_dim(feature_encoding, width), num_classes)
+
+    def encode_input(
+        self, x: torch.Tensor, phase_generator: torch.Generator | None = None
+    ) -> torch.Tensor:
+        if self.input_encoding == "cartesian":
+            z = torch.complex(x[:, 0::2], x[:, 1::2])
+        elif self.input_encoding == "polar":
+            real, imag = x[:, 0::2], x[:, 1::2]
+            z = torch.polar(
+                torch.sqrt(real * real + imag * imag + 1e-12), torch.atan2(imag, real)
+            )
+        elif self.input_encoding == "magnitude":
+            real, imag = x[:, 0::2], x[:, 1::2]
+            z = torch.sqrt(real * real + imag * imag + 1e-12).to(torch.cfloat)
+        else:
+            raise ValueError(f"Unknown input_encoding: {self.input_encoding}")
+        return _apply_phase_ablation(z, self.input_phase, phase_generator)
+
+    def forward(
+        self, x: torch.Tensor, phase_generator: torch.Generator | None = None
+    ) -> torch.Tensor:
+        if x.ndim != 2 or x.shape[1] != self.in_features:
+            raise ValueError(f"Expected input with shape [batch, {self.in_features}].")
+        z = self.encode_input(x, phase_generator)
+        z = self.layers(z)
+        features = complex_to_features(z, self.feature_encoding)
         return self.classifier(features)
 
 
 class RealMLP(nn.Module):
-    """Real-valued baseline with a 2*width hidden representation."""
+    """Real-valued MLP baseline with configurable hidden layer sizes."""
 
-    def __init__(self, width: int = 32, num_classes: int = 2) -> None:
+    def __init__(
+        self,
+        width: int = 32,
+        num_classes: int = 2,
+        in_features: int = 2,
+        hidden_sizes: tuple[int, ...] | None = None,
+    ) -> None:
         super().__init__()
-        self.network = nn.Sequential(
-            nn.Linear(2, 2 * width),
-            nn.GELU(),
-            nn.Linear(2 * width, 2 * width),
-            nn.GELU(),
-            nn.Linear(2 * width, num_classes),
-        )
+        hidden = hidden_sizes if hidden_sizes is not None else (2 * width, 2 * width)
+        layers: list[nn.Module] = []
+        current = in_features
+        for size in hidden:
+            layers.append(nn.Linear(current, size))
+            layers.append(nn.GELU())
+            current = size
+        layers.append(nn.Linear(current, num_classes))
+        self.network = nn.Sequential(*layers)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.network(x)
@@ -79,3 +256,24 @@ def count_parameters(model: nn.Module) -> int:
         multiplier = 2 if torch.is_complex(parameter) else 1
         total += parameter.numel() * multiplier
     return total
+
+
+def match_real_hidden(
+    target_parameters: int,
+    in_features: int = 2,
+    num_classes: int = 2,
+    num_hidden: int = 2,
+) -> tuple[int, ...]:
+    """Search hidden widths so a RealMLP has close to ``target_parameters`` scalars."""
+    best: tuple[int, ...] | None = None
+    best_gap = float("inf")
+    for first in range(4, 257):
+        sizes = (first, first)
+        model = RealMLP(
+            in_features=in_features, num_classes=num_classes, hidden_sizes=sizes
+        )
+        gap = abs(count_parameters(model) - target_parameters)
+        if gap < best_gap:
+            best_gap = gap
+            best = sizes
+    return best if best is not None else (2 * 32, 2 * 32)

@@ -1,0 +1,22 @@
+{
+  "command": "run",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "epochs": 50,
+  "width": 32,
+  "learning_rate": 0.001,
+  "train_noise": 0.15,
+  "test_noise": 0.35,
+  "samples": 2400,
+  "output": "results/audit-baseline-initial"
+}
