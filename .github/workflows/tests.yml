@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  test-core:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -21,6 +21,36 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Lint
-        run: ruff check src tests
+        run: ruff check src tests examples experiments
       - name: Test
         run: pytest -q
+
+  test-quantum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install core + quantum extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,quantum]"
+      - name: Quantum and hybrid tests
+        run: pytest tests/test_quantum.py tests/test_hybrid.py -q
+
+  test-tensorflow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install TensorFlow stack
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,tensorflow]"
+      - name: TensorFlow integration tests
+        run: pytest tests/test_tensorflow.py -q

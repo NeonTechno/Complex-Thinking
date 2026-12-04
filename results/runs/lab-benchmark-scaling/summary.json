@@ -1,0 +1,56 @@
+[
+  {
+    "model": "real_small",
+    "n_samples": 100,
+    "seconds_per_5_steps": 0.005301885001244955,
+    "peak_memory_bytes": 6824
+  },
+  {
+    "model": "real_small",
+    "n_samples": 1000,
+    "seconds_per_5_steps": 0.005575417999352794,
+    "peak_memory_bytes": 5434
+  },
+  {
+    "model": "real_small",
+    "n_samples": 10000,
+    "seconds_per_5_steps": 0.01260780500160763,
+    "peak_memory_bytes": 5448
+  },
+  {
+    "model": "real_medium",
+    "n_samples": 100,
+    "seconds_per_5_steps": 0.00472552399878623,
+    "peak_memory_bytes": 5616
+  },
+  {
+    "model": "real_medium",
+    "n_samples": 1000,
+    "seconds_per_5_steps": 0.007037980998575222,
+    "peak_memory_bytes": 5754
+  },
+  {
+    "model": "real_medium",
+    "n_samples": 10000,
+    "seconds_per_5_steps": 0.021758162998594344,
+    "peak_memory_bytes": 5601
+  },
+  {
+    "model": "real_large",
+    "n_samples": 100,
+    "seconds_per_5_steps": 0.011724377000064123,
+    "peak_memory_bytes": 7168
+  },
+  {
+    "model": "real_large",
+    "n_samples": 1000,
+    "seconds_per_5_steps": 0.028689594997558743,
+    "peak_memory_bytes": 6847
+  },
+  {
+    "model": "real_large",
+    "n_samples": 10000,
+    "seconds_per_5_steps": 0.26005123300274136,
+    "peak_memory_bytes": 6963
+  }
+]

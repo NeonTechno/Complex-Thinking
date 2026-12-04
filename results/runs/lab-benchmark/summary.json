@@ -1,0 +1,74 @@
+{
+  "torch_dense": {
+    "n_seeds": 10,
+    "parameters": 4482,
+    "accuracy_mean": 0.851199996471405,
+    "accuracy_std": 0.025424395073928015,
+    "nll_mean": 0.36356253623962403,
+    "ece_mean": 0.056099583953619005,
+    "train_seconds_mean": 0.3488325814018026
+  },
+  "torch_dense_matched": {
+    "n_seeds": 10,
+    "parameters": 2394,
+    "accuracy_mean": 0.8391999900341034,
+    "accuracy_std": 0.026653329944268844,
+    "nll_mean": 0.3851388990879059,
+    "ece_mean": 0.06271562539041042,
+    "train_seconds_mean": 0.17817475100018781
+  },
+  "sklearn_mlp": {
+    "n_seeds": 10,
+    "parameters": 2347,
+    "accuracy_mean": 0.8752000033855438,
+    "accuracy_std": 0.0223745874557544,
+    "nll_mean": 0.5592265725135803,
+    "ece_mean": 0.09748122692108155,
+    "train_seconds_mean": 0.3630621001015243
+  },
+  "complex:complex": {
+    "n_seeds": 10,
+    "parameters": 2434,
+    "accuracy_mean": 0.8392000079154969,
+    "accuracy_std": 0.031653683933044706,
+    "nll_mean": 0.39877994954586027,
+    "ece_mean": 0.0635378435254097,
+    "train_seconds_mean": 0.6259776461003639
+  },
+  "complex:complex_phase": {
+    "n_seeds": 10,
+    "parameters": 2498,
+    "accuracy_mean": 0.8687999963760376,
+    "accuracy_std": 0.0183593739795796,
+    "nll_mean": 0.3333714812994003,
+    "ece_mean": 0.03950977893546224,
+    "train_seconds_mean": 0.8380947831996309
+  },
+  "complex:complex_no_phase": {
+    "n_seeds": 10,
+    "parameters": 2370,
+    "accuracy_mean": 0.8791999995708466,
+    "accuracy_std": 0.01816468672623538,
+    "nll_mean": 0.3313331097364426,
+    "ece_mean": 0.06374324709177018,
+    "train_seconds_mean": 0.6329073973007325
+  },
+  "complex:complex_input_magnitude": {
+    "n_seeds": 10,
+    "parameters": 2434,
+    "accuracy_mean": 0.6431999981403351,
+    "accuracy_std": 0.05589831386412617,
+    "nll_mean": 0.6138143420219422,
+    "ece_mean": 0.07939174845814705,
+    "train_seconds_mean": 0.651733615300327
+  },
+  "hybrid_pqc": {
+    "n_seeds": 10,
+    "parameters": 26,
+    "accuracy_mean": 0.7415999948978425,
+    "accuracy_std": 0.028044399182383866,
+    "nll_mean": 1.074547278881073,
+    "ece_mean": 0.20047779381275177,
+    "train_seconds_mean": 11.473713921500167
+  }
+}

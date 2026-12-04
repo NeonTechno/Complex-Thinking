@@ -264,6 +264,10 @@ def build_parser() -> argparse.ArgumentParser:
     listing = subparsers.add_parser("list", help="list recorded runs")
     listing.add_argument("--path", default="results/runs")
     listing.set_defaults(func=list_command)
+
+    from complex_thinking.lab_cli import build_lab_parser
+
+    build_lab_parser(subparsers)
     return parser
 
 

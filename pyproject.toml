@@ -17,6 +17,30 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=7.4", "ruff>=0.4", "matplotlib>=3.7"]
 
+# Quantum simulation stack (tested combination: Python 3.12, cirq 1.7.0,
+# stim 1.16.0, openfermion 1.8.1). qsim has no wheels for this platform.
+quantum = [
+  "cirq-core==1.7.0",
+  "cirq==1.7.0",
+  "stim==1.16.0",
+  "openfermion==1.8.1",
+  "sympy>=1.12",
+]
+
+# TensorFlow stack (tested: TF 2.18.1, Keras via tf-keras for TFQ).
+tensorflow = ["tensorflow>=2.18,<2.19"]
+
+# TensorFlow Quantum requires TF 2.18 and legacy Keras (TF_USE_LEGACY_KERAS=1).
+tensorflow-quantum = [
+  "tensorflow>=2.18,<2.19",
+  "tensorflow-quantum==0.7.6",
+  "tf-keras>=2.18",
+]
+
+jax = ["jax>=0.5,<0.6", "jaxlib>=0.5,<0.6"]
+pennylane = ["pennylane>=0.42"]
+scipy = ["scipy>=1.11"]
+
 [project.scripts]
 complex-thinking = "complex_thinking.cli:main"
 
