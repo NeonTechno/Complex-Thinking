@@ -53,7 +53,7 @@ class TestPairedComparisonEffectSize:
 
 class TestMixedOrientationTraining:
     def make(self, seed: int = 0):
-        from experiments.run_phase_geometry import (
+        from complex_thinking.phase_geometry import (
             MIXED_HELDOUT_ANGLES,
             MIXED_TRAIN_ANGLES,
             make_mixed_orientation_train,
@@ -106,7 +106,7 @@ class TestGroupAveragePreset:
 
 
 def test_rotation_grid_covers_0_to_330():
-    from experiments.run_phase_geometry import ROTATION_GRID
+    from complex_thinking.phase_geometry import ROTATION_GRID
 
     assert ROTATION_GRID[0] == 0.0
     assert ROTATION_GRID[-1] == 330.0
