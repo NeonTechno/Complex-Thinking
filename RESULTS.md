@@ -120,3 +120,15 @@ The original `ComplexLinear` applied the real bias to the imaginary branch and m
 components: at zero input it produced (b_r − b_i) + i(b_r + b_i) instead of b_r + i·b_i. The induced function
 class is unchanged (the bias map is invertible), but initialisation geometry and gradients differed from a true
 complex affine layer. Fixed in commit `66a8647`; pre-fix results are preserved in `results/audit-baseline-initial/`.
+
+
+## Colab pilot — 3 seeds, 50 epochs (2026-12-04)
+
+A separate Google Colab smoke/pilot run was published at [`results/runs/colab-pilot-20261204T221707Z-d8e6b6/`](results/runs/colab-pilot-20261204T221707Z-d8e6b6/). Source notebook: [Google Colab](https://colab.research.google.com/drive/11UA6KXDGN_AcE_odNOUkXmkXdYSH6zGE).
+
+| model | params | accuracy | NLL | ECE |
+|---|---:|---:|---:|---:|
+| real | 4,482 | 0.8383 | 0.3614 | 0.0236 |
+| complex | 2,434 | 0.8411 | 0.3806 | 0.0528 |
+
+The complex model's descriptive accuracy lead is +0.28 percentage points with 45.69% fewer parameters, but it has worse NLL and ECE. Only three seeds were run and parameter counts differ; do not interpret this as a statistically established or capacity-matched advantage. The larger 20-seed experiments elsewhere in this report remain the primary evidence.
