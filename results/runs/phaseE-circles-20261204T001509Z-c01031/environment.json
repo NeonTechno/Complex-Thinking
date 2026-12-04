@@ -1,0 +1,11 @@
+{
+  "python": "3.12.14",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+  "processor": "",
+  "cuda_available": false,
+  "git_commit": "66a8647869b12f931c692ed0f7da6284248e663d",
+  "timestamp_utc": "2026-12-04T00:15:28Z"
+}

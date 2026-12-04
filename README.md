@@ -100,6 +100,20 @@ The first benchmark is CPU-friendly and should run in a notebook or local Python
 
 ## Status
 
-**Status:** Pilot research scaffold
+**Status:** Executed research programme (2026-12-04 experiment cycle)
 
-No performance claims are made until experiments have been executed and independently checked.
+The full programme — pilot baseline, phase-information ablations, conflicting-evidence, robustness,
+uncertainty/OOD, generalisation and mathematical investigations (~3,000 training runs, 10–20 seeds each) —
+has been executed on CPU. Headline findings (see [RESULTS.md](RESULTS.md) and
+[RESEARCH_REPORT.md](RESEARCH_REPORT.md)):
+
+- The vanilla complex MLP does **not** outperform a parameter-matched real MLP (slightly worse, p ≤ 1e-3).
+- A phase-aware readout, (log|z|, cos θ, sin θ) of the hidden state, provides a statistically significant
+  advantage on two-moons and conflict tasks (up to +6.8pp accuracy, ~56% of the parameters), but the
+  advantage **inverts** on circles and spiral. It behaves as an invariance/normalisation effect, not a
+  property of complex arithmetic itself.
+- No uncertainty or OOD-detection benefit was found for any complex variant.
+
+Raw metrics live in `results/runs/`, figures in `figures/`, methodology in
+[docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md), and the mathematical analysis in
+[docs/MATHEMATICAL_FOUNDATIONS.md](docs/MATHEMATICAL_FOUNDATIONS.md).
