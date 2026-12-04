@@ -1,0 +1,29 @@
+{
+  "source": "Google Colab notebook execution",
+  "notebook_url": "https://colab.research.google.com/drive/11UA6KXDGN_AcE_odNOUkXmkXdYSH6zGE",
+  "run_id": "run-20261204T221707Z-d8e6b6",
+  "executed_at_utc": "2026-12-04T22:17:07Z",
+  "command": "complex-thinking run --seeds 012 --epochs 50 --output results/pilot",
+  "dataset": "two_moons",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 50,
+  "width": 32,
+  "depth": 2,
+  "learning_rate": 0.001,
+  "weight_decay": 0,
+  "batch_size": null,
+  "train_noise": 0.15,
+  "test_noise": 0.35,
+  "n_samples": 2400,
+  "conflict_probability": 0.4,
+  "caveats": [
+    "Only three seeds; exploratory pilot, not confirmatory evidence.",
+    "Real and complex models are not parameter-matched (4482 vs 2434 parameters).",
+    "This notebook execution's runtime environment and package versions were not captured in the scraped output.",
+    "Training time is environment-specific and should not be compared across machines."
+  ]
+}

@@ -121,72 +121,14 @@ components: at zero input it produced (b_r − b_i) + i(b_r + b_i) instead of b_
 class is unchanged (the bias map is invertible), but initialisation geometry and gradients differed from a true
 complex affine layer. Fixed in commit `66a8647`; pre-fix results are preserved in `results/audit-baseline-initial/`.
 
-## Experiment F — phase geometry and coordinate invariance (20–40 seeds)
 
-Does the phase-aware advantage survive coordinate transformations, or is it a
-coordinate-encoding artifact? Transformations act on coordinates only
-(labels unchanged), so the Bayes accuracy is invariant and any drop measures
-representation brittleness. Full detail: `results/analysis/phase_geometry_analysis.md`,
-theory: `docs/PHASE_GEOMETRY.md`; runs `phaseF-pilot-20seed` + `phaseF-expand-40seed`
-(two-moons and circles 40 seeds; spiral, quadrants 20 seeds).
+## Colab pilot — 3 seeds, 50 epochs (2026-12-04)
 
-### 1. The phase advantage is not a coordinate artifact (where it exists)
+A separate Google Colab smoke/pilot run was published at [`results/runs/colab-pilot-20261204T221707Z-d8e6b6/`](results/runs/colab-pilot-20261204T221707Z-d8e6b6/). Source notebook: [Google Colab](https://colab.research.google.com/drive/11UA6KXDGN_AcE_odNOUkXmkXdYSH6zGE).
 
-Two-moons, complex_phase − real_matched (paired, Holm-corrected):
+| model | params | accuracy | NLL | ECE |
+|---|---:|---:|---:|---:|
+| real | 4,482 | 0.8383 | 0.3614 | 0.0236 |
+| complex | 2,434 | 0.8411 | 0.3806 | 0.0528 |
 
-| setting | mean diff | p (Holm) | Cohen's d |
-|---|---|---|---|
-| identity | +2.3pp | 0.011 | +2.08 |
-| 90° rotation | +3.3pp | 0.011 | +1.69 |
-| 180° rotation | +2.8pp | 0.011 | +2.22 |
-| x-axis reflection | +1.8pp | 0.011 | +0.89 |
-| mixed-orientation training, held-out angles | +4.8pp | 0.011 | +0.97 |
-
-Still dataset-dependent: circles −1.1pp at identity (Holm p=0.010), quadrants
-zero (all p ≥ 0.059), spiral not significant (+2.0pp, Holm p=0.264).
-
-### 2. No learned model is rotation-robust without training-time augmentation
-
-All learned models collapse under unseen rotations (two-moons: 0.83–0.87 at 0° →
-0.27–0.31 at 90° → 0.17–0.21 at 180°, i.e. systematic anti-prediction).
-Quadrants separates label-preserving (180°: 0.97) from label-flipping
-(90°: 0.03) rotations exactly as XOR geometry predicts.
-
-Controls confirm the mechanism:
-- Input magnitude-only (`complex_input_zero_phase`) is exactly flat (0.5932 at
-  every angle) — invariant by construction, −27pp at identity.
-- Group-averaged real MLP (`real_group_avg`) is exactly rotation-flat but pays
-  where the task is not rotation-invariant: two-moons identity 0.6037 (−23pp),
-  spiral 0.4858, quadrants hard chance floor 0.496 (45°-averaging is
-  incompatible with XOR labels). Only on circles (genuinely
-  rotation-symmetric task) does it match the best learned model (0.7811).
-  **Invariance is only free when the task has the symmetry.**
-
-### 3. Predicted phase scale-invariance is refuted at network level
-
-The input phase is exactly scale-invariant, but W(s·z)+b ≠ s(Wz+b): layer
-biases destroy the invariance after the first layer. Measured on two-moons at
-scale 0.5: complex_phase −9.7pp and complex_phase_only −12.3pp vs real_matched
-−0.4pp (both Holm p=0.011). On circles the ordering reverses (complex_phase
-+3.2pp, Holm p=0.010) — the scale effect is dataset-dependent in sign.
-
-### 4. Mixed-orientation training (held-out angles, two-moons, 40 seeds)
-
-real_group_avg 0.6036 > zero-phase 0.5935 > **complex_phase 0.5877** > real
-0.5582 > no_phase 0.5463 > real_matched 0.5396 > phase_only 0.4920 > complex
-0.4732. complex_phase beats the matched baseline by +4.8pp (Holm p=0.011) but
-the *pure* phase readout is 4.8pp **worse** — the log|z| + (cos θ, sin θ)
-combination, not phase alone, transfers across orientations. On circles the
-real baseline stays ahead.
-
-### Bottom line
-
-The phase-aware advantage is a genuine representational property (it survives
-rotation/reflection of the coordinate system and grows under
-orientation-generalising training), **not** an artifact of coordinate
-encoding. But phase provides no automatic geometric invariance: every trained
-complex model is exactly as rotation-brittle as its real counterpart, and the
-benefit remains conditional on the task geometry (two-moons only) and on
-keeping magnitude features alongside the phase readout. Complex phase
-representations are a parameter-efficient readout parametrisation (~56% of the
-matched baseline's parameters), not a geometrically privileged encoding.
+The complex model's descriptive accuracy lead is +0.28 percentage points with 45.69% fewer parameters, but it has worse NLL and ECE. Only three seeds were run and parameter counts differ; do not interpret this as a statistically established or capacity-matched advantage. The larger 20-seed experiments elsewhere in this report remain the primary evidence.

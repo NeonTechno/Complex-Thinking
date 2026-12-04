@@ -29,6 +29,9 @@ scikit-learn 1.9.1. Base commit `9756d13` (main). Research branch `vibe/complex-
 | 00:45 | `make_figures.py` → 9 figures in `figures/` | — |
 | 00:50 | Deliverables written; final test + lint run; commits | see below |
 
+
+| 22:17 | Google Colab pilot, 3 seeds × 50 epochs → `results/runs/colab-pilot-20261204T221707Z-d8e6b6/` | complex +0.28pp accuracy, but worse NLL/ECE; 2,434 vs 4,482 params; exploratory only |
+
 ## Commits on `vibe/complex-research-8a7d3a`
 
 1. `66a8647` — Extend models, datasets, metrics and experiment infrastructure
