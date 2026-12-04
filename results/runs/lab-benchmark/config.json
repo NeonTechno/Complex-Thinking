@@ -1,0 +1,32 @@
+{
+  "kind": "lab-cross-framework-benchmark",
+  "dataset": "two_moons",
+  "n_samples": 1000,
+  "epochs": 150,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "adapter_specs": [
+    "torch_dense",
+    "torch_dense_matched",
+    "sklearn_mlp",
+    "complex:complex",
+    "complex:complex_phase",
+    "complex:complex_no_phase",
+    "complex:complex_input_magnitude",
+    "hybrid_pqc"
+  ],
+  "hybrid": {
+    "n_qubits": 4,
+    "n_layers": 2
+  }
+}

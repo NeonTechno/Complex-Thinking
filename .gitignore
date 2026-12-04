@@ -18,3 +18,5 @@ checkpoints/
 *.pth
 src/complex_thinking.egg-info/
 .DS_Store
+.venv-quantum/
+.venv-tf/
