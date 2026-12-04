@@ -1,0 +1,157 @@
+{
+  "run_id": "run-20261204T221707Z-d8e6b6",
+  "source": "Google Colab notebook execution",
+  "notebook_url": "https://colab.research.google.com/drive/11UA6KXDGN_AcE_odNOUkXmkXdYSH6zGE",
+  "executed_at_utc": "2026-12-04T22:17:07Z",
+  "config": {
+    "source": "Google Colab notebook execution",
+    "notebook_url": "https://colab.research.google.com/drive/11UA6KXDGN_AcE_odNOUkXmkXdYSH6zGE",
+    "run_id": "run-20261204T221707Z-d8e6b6",
+    "executed_at_utc": "2026-12-04T22:17:07Z",
+    "command": "complex-thinking run --seeds 012 --epochs 50 --output results/pilot",
+    "dataset": "two_moons",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 50,
+    "width": 32,
+    "depth": 2,
+    "learning_rate": 0.001,
+    "weight_decay": 0,
+    "batch_size": null,
+    "train_noise": 0.15,
+    "test_noise": 0.35,
+    "n_samples": 2400,
+    "conflict_probability": 0.4,
+    "caveats": [
+      "Only three seeds; exploratory pilot, not confirmatory evidence.",
+      "Real and complex models are not parameter-matched (4482 vs 2434 parameters).",
+      "This notebook execution's runtime environment and package versions were not captured in the scraped output.",
+      "Training time is environment-specific and should not be compared across machines."
+    ]
+  },
+  "models": {
+    "real": {
+      "parameters": 4482,
+      "accuracy": {
+        "mean": 0.838333,
+        "sample_std": 0.007265,
+        "values": [
+          0.835,
+          0.833333,
+          0.846667
+        ]
+      },
+      "nll": {
+        "mean": 0.361407,
+        "sample_std": 0.007469,
+        "values": [
+          0.361251,
+          0.368953,
+          0.354018
+        ]
+      },
+      "ece": {
+        "mean": 0.023626,
+        "sample_std": 0.000746,
+        "values": [
+          0.023331,
+          0.024474,
+          0.023072
+        ]
+      },
+      "brier": {
+        "mean": 0.228732,
+        "sample_std": 0.005563,
+        "values": [
+          0.229636,
+          0.233787,
+          0.222772
+        ]
+      },
+      "aurc": {
+        "mean": 0.05398,
+        "sample_std": 0.002154,
+        "values": [
+          0.052577,
+          0.05646,
+          0.052903
+        ]
+      },
+      "training_seconds": {
+        "mean": 0.254562,
+        "sample_std": 0.081074,
+        "values": [
+          0.348064,
+          0.203804,
+          0.211819
+        ]
+      }
+    },
+    "complex": {
+      "parameters": 2434,
+      "accuracy": {
+        "mean": 0.841111,
+        "sample_std": 0.004194,
+        "values": [
+          0.836667,
+          0.841667,
+          0.845
+        ]
+      },
+      "nll": {
+        "mean": 0.380569,
+        "sample_std": 0.007215,
+        "values": [
+          0.381671,
+          0.387169,
+          0.372866
+        ]
+      },
+      "ece": {
+        "mean": 0.052752,
+        "sample_std": 0.01043,
+        "values": [
+          0.060399,
+          0.056987,
+          0.040871
+        ]
+      },
+      "brier": {
+        "mean": 0.233453,
+        "sample_std": 0.00697,
+        "values": [
+          0.241067,
+          0.227387,
+          0.231904
+        ]
+      },
+      "aurc": {
+        "mean": 0.056919,
+        "sample_std": 0.002071,
+        "values": [
+          0.055563,
+          0.059303,
+          0.055891
+        ]
+      },
+      "training_seconds": {
+        "mean": 0.6372,
+        "sample_std": 0.019865,
+        "values": [
+          0.658097,
+          0.634944,
+          0.618559
+        ]
+      }
+    }
+  },
+  "interpretation": {
+    "accuracy_difference_complex_minus_real": 0.002778,
+    "accuracy_difference_percentage_points": 0.278,
+    "parameter_reduction_complex_vs_real_percent": 45.69,
+    "note": "The complex model has a small descriptive accuracy lead in this three-seed pilot, while real has lower mean NLL and ECE. The parameter counts differ, so this is not a capacity-matched comparison."
+  }
+}
