@@ -45,3 +45,37 @@ scikit-learn 1.9.1. Base commit `9756d13` (main). Research branch `vibe/complex-
   overwritten).
 - Experiments proposed but **not** executed: hyperparameter tuning under an equalised validation budget,
   real-world datasets, deeper architectures, cloud replication (no HF/Modal credentials configured).
+
+---
+
+# Experiment F — Phase Geometry and Coordinate Invariance
+
+**Branch:** `vibe/phase-geometry-8a7d3a` · **Date:** 2026-12-04 · **Hardware:** local CPU sandbox
+
+| time (min) | action | outcome |
+|---|---|---|
+| 0 | Audit of models/data/experiment/analysis; branch created from `vibe/complex-lab-8a7d3a` (9bbcb56) | phase readout encodings and presets reused unchanged |
+| 5 | `src/complex_thinking/transforms.py`: rotation/reflection/translation/uniform+anisotropic scaling/feature permutation/combined/random with exact math in docstrings | — |
+| 7 | New dataset `quadrants` (Gaussian XOR); initial claim "rotation-invariant labels" **falsified by test**: 90° rotation flips XOR labels, 180° preserves them | docstring corrected before any experiment ran |
+| 8 | Bug found & fixed: `GroupAveragedRealMLP` reshaped logits with wrong axis order (n-major vs k-major) — group-averaged outputs mixed samples | caught by invariance unit test |
+| 10 | 28 transformation/invariance/equivariance tests (`tests/test_transforms.py`) | pass; zero-bias complex layer verified phase-equivariant to <1e-4 |
+| 12 | `experiments/run_phase_geometry.py` driver: 8 models × 6 settings × 4 datasets, paired by seed, every eval row records the exact transform | — |
+| 14 | Smoke run `phaseF-smoke` (3 models × 2 seeds) | pipeline OK; group-avg at chance on quadrants already visible |
+| 15 | `experiments/verify_phase_math.py`: numerical verification of all analytic claims (rotation shifts arg by α; scaling preserves arg; reflection arg→−arg; anisotropic formula; translation nonlinear) | max error 5e-7 → `results/analysis/phase_math_verification.json` |
+| 18 | `analysis.py`: added paired Cohen's d + Holm–Bonferroni `holm_correction` (unit-tested) | — |
+| 20 | Pilot: 4 datasets × 8 models × 20 seeds × 6 settings → `phaseF-pilot-20seed` (34,560 eval rows, ~14 min CPU) | — |
+| 36 | Pilot findings: all learned models collapse under rotation; zero-phase input exactly flat; group-avg chance-level on quadrants; **mixed-rotation training: complex_phase +9.1pp over real_matched (pilot)** — flagged for seed expansion | — |
+| 40 | Figures (16) → `figures/fig_phaseF_*.png` | — |
+| 55 | Expansion: two_moons + circles seeds 20–39 → `phaseF-expand-40seed` (17,280 rows, ~16 min) | mixed-rotation gap narrows +9.1pp → **+4.8pp** (Holm p=0.011, d=0.97); pure-phase readout flips to −4.8pp — expansion changed the story, pilot alone would have overstated it |
+| 72 | Combined analysis (51,840 rows, exact-duplicate dedup) → `results/analysis/phase_geometry_analysis.md` | Holm-corrected primary family; effect sizes |
+| 80 | `docs/PHASE_GEOMETRY.md` written (derivations, predictions P1–P4, results, limitations); RESULTS.md updated | P2 (phase scale-invariance at network level) **refuted**; P1 partially confirmed (advantage survives rotations but no automatic invariance) |
+| 90 | Full test suite + lint + commit | see below |
+
+## Integrity notes
+
+- All transformations act on coordinates only; labels unchanged, so Bayes accuracy is transform-invariant and drops measure representation brittleness.
+- Mixed-orientation training uses angles {0°,30°,90°,150°,210°,270°,330°}; evaluation on held-out {60°,120°,180°,240°,300°} only; unit-tested that held-out rotations are absent from the training set.
+- No test data used for any decision; hyperparameters frozen from the Mission-1 protocol (Adam lr=1e-3, 100 epochs, width 32, depth 2, n=2400).
+- Pilot-to-expansion discrepancy (+9.1pp → +4.8pp) is reported verbatim; the 20-seed pilot alone would have overstated the effect.
+- Nothing overwritten: every run has a unique `phaseF-*` ID (`prepare_output_dir` raises on duplicates).
+- Experiments proposed but not executed: larger K for the group-averaged control, learned canonicalisation networks, real-image datasets, rotation-ensemble evaluation at test time.

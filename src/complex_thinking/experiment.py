@@ -12,6 +12,7 @@ from complex_thinking.data import corrupt_features, get_dataset
 from complex_thinking.metrics import classification_metrics
 from complex_thinking.models import (
     ComplexMLP,
+    GroupAveragedRealMLP,
     RealMLP,
     count_parameters,
     match_real_hidden,
@@ -33,6 +34,7 @@ MODEL_PRESETS: dict[str, dict] = {
     "complex_split_relu": {"kind": "complex", "activation": "split_relu"},
     "complex_polar_weights": {"kind": "complex", "param_mode": "polar"},
     "real_matched": {"kind": "real", "param_match": True},
+    "real_group_avg": {"kind": "real_group_avg", "group_size": 8},
 }
 
 
@@ -116,9 +118,7 @@ def build_model(
     num_classes: int = 2,
 ) -> nn.Module:
     if model_name not in MODEL_PRESETS:
-        raise ValueError(
-            f"Unknown model: {model_name}. Choose from {sorted(MODEL_PRESETS)}."
-        )
+        raise ValueError(f"Unknown model: {model_name}. Choose from {sorted(MODEL_PRESETS)}.")
     options = resolve_model_kwargs(model_name, config)
     kind = options.pop("kind")
     param_match = options.pop("param_match", False)
@@ -143,9 +143,7 @@ def build_model(
                 **complex_options,
             )
             target = count_parameters(complex_probe)
-            hidden = match_real_hidden(
-                target, in_features=in_features, num_classes=num_classes
-            )
+            hidden = match_real_hidden(target, in_features=in_features, num_classes=num_classes)
             model = RealMLP(
                 width=config.width,
                 num_classes=num_classes,
@@ -153,6 +151,14 @@ def build_model(
                 hidden_sizes=hidden,
             )
         return model
+    if kind == "real_group_avg":
+        group_size = options.pop("group_size", 8)
+        return GroupAveragedRealMLP(
+            width=config.width,
+            num_classes=num_classes,
+            in_features=in_features,
+            group_size=group_size,
+        )
     return ComplexMLP(
         width=config.width,
         num_classes=num_classes,
@@ -226,7 +232,9 @@ def run_one(
         conflict_probability=conflict_probability,
         model_kwargs=model_kwargs or {},
     )
-    return run_config_once(config, model_name, seed, return_model=return_model, return_data=return_data)
+    return run_config_once(
+        config, model_name, seed, return_model=return_model, return_data=return_data
+    )
 
 
 def run_config_once(
@@ -290,9 +298,7 @@ def run_corruption_sweep(
     config: RunConfig,
 ) -> list[dict]:
     set_seed(seed)
-    x_train, y_train, x_test, y_test = get_dataset(
-        config.dataset, seed, **config.dataset_kwargs()
-    )
+    x_train, y_train, x_test, y_test = get_dataset(config.dataset, seed, **config.dataset_kwargs())
     model = build_model(model_name, config, in_features=x_train.shape[1])
     train_model(
         model,
