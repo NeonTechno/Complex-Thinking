@@ -97,6 +97,25 @@ n within this range.
   this pipeline unchanged (`complex_thinking/experiment.py`,
   `cli.py run/compare/report` still target it).
 
+## G — Complex Cognitive Dynamics (`experiment/complex-cognitive-dynamics` branch)
+
+- **Question:** do complex-valued recurrent dynamics improve belief
+  representation, contradiction handling, counterfactual imagination and
+  belief revision over parameter-matched real baselines?
+- **Config:** five synthetic evidence datasets (conflict, temporal,
+  counterfactual, misleading, multistep), n = 1500 each (70/15/15 split),
+  16 main models, 20 seeds, max 300 epochs with validation early stopping,
+  per-(model, dataset) learning-rate selection on a frozen validation grid
+  (seeds 0–2, frozen before any test evaluation).
+- **Executed:** yes, locally (CPU), `experiments/run_experiment_g.py`
+  (commands: `select_lr`, `main`, `symbolic`, `ablations`, `advanced`).
+- **Artifacts:** `results/experiment_g/` (raw per-seed metrics,
+  `analysis/` summary + Holm-corrected paired permutation tests,
+  `RESEARCH_REPORT.md`), `figures/experiment_g/`,
+  `docs/EXPERIMENT_G.md`, `docs/COMPLEX_COGNITIVE_DYNAMICS.md`.
+- **Status:** executed and analysed on the experiment branch; conclusions
+  and caveats in `results/experiment_g/RESEARCH_REPORT.md`.
+
 ## Proposed, not yet executed
 
 - JAX complex-valued MLP benchmark (extra exists, integration code does not).

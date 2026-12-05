@@ -1,0 +1,53 @@
+{
+  "command": "smoke",
+  "seeds": [
+    0
+  ],
+  "models": [
+    "symbolic_belief_only",
+    "real_mlp",
+    "real_rnn",
+    "real_rnn_matched",
+    "real_gru",
+    "real_gru_matched",
+    "complex_rnn",
+    "complex_rnn_phase",
+    "complex_belief_rnn",
+    "real_belief_rnn",
+    "hybrid_ns",
+    "hybrid_ns_matched",
+    "ccd",
+    "imag_real",
+    "imag_complex",
+    "attn_real",
+    "attn_phase"
+  ],
+  "epochs": 3,
+  "n_samples": 300,
+  "datasets": {
+    "conflict": {
+      "task": "final",
+      "seq_len": 12
+    },
+    "temporal": {
+      "task": "seq",
+      "seq_len": 24
+    },
+    "counterfactual": {
+      "task": "explanation",
+      "seq_len": 12,
+      "n_explanations": 4
+    },
+    "misleading": {
+      "task": "seq",
+      "seq_len": 20
+    },
+    "multistep": {
+      "task": "final",
+      "seq_len": 24
+    }
+  },
+  "belief_decay": 0.85,
+  "belief_threshold": 1.0,
+  "imagination_k": 2
+}

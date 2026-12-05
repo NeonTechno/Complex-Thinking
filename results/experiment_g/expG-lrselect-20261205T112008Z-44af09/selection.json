@@ -1,0 +1,322 @@
+{
+  "attn_phase|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.030794393581648666
+  },
+  "attn_phase|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.35432379444440204
+  },
+  "attn_phase|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.060658094783624016
+  },
+  "attn_phase|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0014581418169351916
+  },
+  "attn_phase|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.1788859317700068
+  },
+  "attn_real|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.029288586384306353
+  },
+  "attn_real|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.35531777640183765
+  },
+  "attn_real|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06168566644191742
+  },
+  "attn_real|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.20709008071571589
+  },
+  "attn_real|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.1811868598063787
+  },
+  "ccd|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0771448661883672
+  },
+  "ccd|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.31349440415700275
+  },
+  "ccd|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06512800107399623
+  },
+  "ccd|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.00848037904749314
+  },
+  "ccd|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.2114576001962026
+  },
+  "complex_belief_rnn|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.05985987434784571
+  },
+  "complex_belief_rnn|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.33020369211832684
+  },
+  "complex_belief_rnn|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06263250733415286
+  },
+  "complex_belief_rnn|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0025125376414507627
+  },
+  "complex_belief_rnn|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.21426483492056528
+  },
+  "complex_rnn|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.054714555541674294
+  },
+  "complex_rnn|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.32931844393412274
+  },
+  "complex_rnn|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.1029756839076678
+  },
+  "complex_rnn|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.005592464391763012
+  },
+  "complex_rnn|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.2504173715909322
+  },
+  "complex_rnn_phase|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06918580830097198
+  },
+  "complex_rnn_phase|counterfactual": {
+    "learning_rate": 0.001,
+    "val_loss": 0.322783167163531
+  },
+  "complex_rnn_phase|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06809259702761968
+  },
+  "complex_rnn_phase|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0026449516881257296
+  },
+  "complex_rnn_phase|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.20691236853599548
+  },
+  "hybrid_ns|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.09570894266168277
+  },
+  "hybrid_ns|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.29606213172276813
+  },
+  "hybrid_ns|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0663107658425967
+  },
+  "hybrid_ns|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.687061071395874
+  },
+  "hybrid_ns|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.21713471909364065
+  },
+  "hybrid_ns_matched|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.05611246700088183
+  },
+  "hybrid_ns_matched|counterfactual": {
+    "learning_rate": 0.001,
+    "val_loss": 0.30168452858924866
+  },
+  "hybrid_ns_matched|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0635102204978466
+  },
+  "hybrid_ns_matched|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.4562294964368145
+  },
+  "hybrid_ns_matched|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.19578555723031363
+  },
+  "imag_complex|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06918580830097198
+  },
+  "imag_complex|counterfactual": {
+    "learning_rate": 0.001,
+    "val_loss": 0.322783167163531
+  },
+  "imag_complex|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06809259702761968
+  },
+  "imag_complex|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0026449516881257296
+  },
+  "imag_complex|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.20691236853599548
+  },
+  "imag_real|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.04855193694432577
+  },
+  "imag_real|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.3312486906846364
+  },
+  "imag_real|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06697300945719083
+  },
+  "imag_real|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.47406150788689655
+  },
+  "imag_real|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.19068985184033713
+  },
+  "real_belief_rnn|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0439494252204895
+  },
+  "real_belief_rnn|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.30670634905497235
+  },
+  "real_belief_rnn|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.0647630828122298
+  },
+  "real_belief_rnn|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.23330819824089608
+  },
+  "real_belief_rnn|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.20371446510155997
+  },
+  "real_gru|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.033811199789245926
+  },
+  "real_gru|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.3019558737675349
+  },
+  "real_gru|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06388959661126137
+  },
+  "real_gru|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.6962961951891581
+  },
+  "real_gru|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.1779491901397705
+  },
+  "real_gru_matched|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.037731781446685396
+  },
+  "real_gru_matched|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.2797689388195674
+  },
+  "real_gru_matched|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06429566318790118
+  },
+  "real_gru_matched|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.23559776352097592
+  },
+  "real_gru_matched|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.1822433521350225
+  },
+  "real_mlp|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.02386346459388733
+  },
+  "real_mlp|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 1.1612112522125244
+  },
+  "real_mlp|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.8746373852094015
+  },
+  "real_mlp|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.026974090064565342
+  },
+  "real_mlp|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.9013078610102335
+  },
+  "real_rnn|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06149419552336136
+  },
+  "real_rnn|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.3162410209576289
+  },
+  "real_rnn|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06559126327435176
+  },
+  "real_rnn|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.24236172313491502
+  },
+  "real_rnn|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.20507188141345978
+  },
+  "real_rnn_matched|conflict": {
+    "learning_rate": 0.003,
+    "val_loss": 0.04855193694432577
+  },
+  "real_rnn_matched|counterfactual": {
+    "learning_rate": 0.003,
+    "val_loss": 0.3312486906846364
+  },
+  "real_rnn_matched|misleading": {
+    "learning_rate": 0.003,
+    "val_loss": 0.06697300945719083
+  },
+  "real_rnn_matched|multistep": {
+    "learning_rate": 0.003,
+    "val_loss": 0.47406150788689655
+  },
+  "real_rnn_matched|temporal": {
+    "learning_rate": 0.003,
+    "val_loss": 0.19068985184033713
+  }
+}

@@ -477,7 +477,13 @@ def advanced_geometry(config: dict, run_dir: Path) -> None:
         seq_len = config["datasets"][dataset]["seq_len"]
         n_expl = config["datasets"][dataset].get("n_explanations", 1)
         train, _val, test = get_evidence_dataset(dataset, 800, 0)
-        model = build_ccd_model("complex_rnn_phase", test.features.shape[-1], seq_len, n_expl)
+        model = build_ccd_model(
+            "complex_rnn_phase",
+            test.features.shape[-1],
+            seq_len,
+            n_expl,
+            force_imagination=dataset == "counterfactual",
+        )
         optimizer = torch.optim.Adam(model.parameters(), lr=config["learning_rate"])
         loss_fn = nn.CrossEntropyLoss()
         model.train()
@@ -505,6 +511,7 @@ def advanced_geometry(config: dict, run_dir: Path) -> None:
         cos_phase = torch.cos(phase.unsqueeze(0) - phase.unsqueeze(1)).mean(dim=-1)
         upper = torch.triu(torch.ones(n, n, dtype=torch.bool), diagonal=1)
         same = group_matrix[upper]
+        magnitude_gap = (magnitude.unsqueeze(0) - magnitude.unsqueeze(1)).abs()
         results[dataset] = {
             "mean_cos_phase_same_group": float(cos_phase[upper][same].mean()),
             "mean_cos_phase_diff_group": float(cos_phase[upper][~same].mean()),
@@ -514,8 +521,8 @@ def advanced_geometry(config: dict, run_dir: Path) -> None:
             "mean_phase_distance_diff_group": float(
                 torch.acos(cos_phase[upper][~same].clamp(-1, 1)).mean()
             ),
-            "magnitude_same_group": float(magnitude[upper][same].mean()),
-            "magnitude_diff_group": float(magnitude[upper][~same].mean()),
+            "mean_magnitude_gap_same_group": float(magnitude_gap[upper][same].mean()),
+            "mean_magnitude_gap_diff_group": float(magnitude_gap[upper][~same].mean()),
             "n_pairs_same": int(same.sum()),
             "n_pairs_diff": int((~same).sum()),
         }

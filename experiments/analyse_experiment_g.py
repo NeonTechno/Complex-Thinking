@@ -17,6 +17,18 @@ from complex_thinking.analysis import holm_correction, paired_comparison
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+ABLATION_MODELS = [
+    "ccd_no_phase",
+    "ccd_no_magnitude",
+    "ccd_no_belief",
+    "ccd_no_contradiction",
+    "ccd_no_imagination",
+    "ccd_no_revision",
+    "ccd_no_recurrence",
+    "ccd_random_phase",
+    "ccd_shuffled_provenance",
+]
+
 METRIC_BY_TASK = {
     "final": ["accuracy", "nll", "ece", "brier", "precision", "recall", "f1",
               "unknown_vs_contradictory_accuracy"],
@@ -162,6 +174,7 @@ def main():
             ("imag_complex", "imag_real"),
             ("attn_phase", "attn_real"),
             ("ccd", "real_gru_matched"),
+            *[("ccd", ablation) for ablation in ABLATION_MODELS],
         ]
     pair_tuples = [tuple(p.split(">")) if ">" in p else tuple(p) for p in pairs]
     tests = paired_tests(rows, pair_tuples, permutations=args.permutations)
