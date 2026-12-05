@@ -44,9 +44,11 @@ def aggregate(rows: list[dict], group_keys: list[str], metrics: list[str]) -> li
             values = numeric([row[metric] for row in group])
             entry[f"{metric}_mean"] = float(values.mean())
             entry[f"{metric}_std"] = float(values.std(ddof=1)) if len(values) > 1 else 0.0
-            entry[f"{metric}_ci95"] = float(
-                1.96 * values.std(ddof=1) / math.sqrt(len(values))
-            ) if len(values) > 1 else 0.0
+            entry[f"{metric}_ci95"] = (
+                float(1.96 * values.std(ddof=1) / math.sqrt(len(values)))
+                if len(values) > 1
+                else 0.0
+            )
         summaries.append(entry)
     return summaries
 
@@ -63,13 +65,30 @@ def paired_comparison(
     p_value = float((np.sum(null >= observed) + 1) / (permutations + 1))
     std = float(differences.std(ddof=1)) if len(differences) > 1 else 0.0
     ci_half = float(1.96 * std / math.sqrt(len(differences))) if len(differences) > 1 else 0.0
+    cohen_d = float(differences.mean() / std) if std > 0 else 0.0
     return {
         "mean_diff": float(differences.mean()),
         "std_diff": std,
         "ci95_half_width": ci_half,
         "p_value": p_value,
+        "cohen_d": cohen_d,
         "n": int(differences.shape[0]),
     }
+
+
+def holm_correction(p_values: dict[str, float]) -> dict[str, float]:
+    """Holm-Bonferroni step-down adjusted p-values controlling family-wise error."""
+    if not p_values:
+        return {}
+    items = sorted(p_values.items(), key=lambda kv: kv[1])
+    m = len(items)
+    adjusted: dict[str, float] = {}
+    running_max = 0.0
+    for index, (name, p_value) in enumerate(items):
+        value = min(1.0, (m - index) * p_value)
+        running_max = max(running_max, value)
+        adjusted[name] = running_max
+    return adjusted
 
 
 def compare_models(
@@ -89,9 +108,7 @@ def compare_models(
     return results
 
 
-def calibration_bins(
-    logits: torch.Tensor, targets: torch.Tensor, bins: int = 10
-) -> list[dict]:
+def calibration_bins(logits: torch.Tensor, targets: torch.Tensor, bins: int = 10) -> list[dict]:
     probabilities = torch.softmax(logits, dim=-1)
     confidence, predictions = probabilities.max(dim=-1)
     correct = predictions.eq(targets).float()

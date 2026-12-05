@@ -15,9 +15,7 @@ class ComplexLinear(nn.Module):
     every forward pass.
     """
 
-    def __init__(
-        self, in_features: int, out_features: int, param_mode: str = "cartesian"
-    ) -> None:
+    def __init__(self, in_features: int, out_features: int, param_mode: str = "cartesian") -> None:
         super().__init__()
         if param_mode not in ("cartesian", "polar"):
             raise ValueError(f"Unknown param_mode: {param_mode}")
@@ -203,9 +201,7 @@ class ComplexMLP(nn.Module):
             z = torch.complex(x[:, 0::2], x[:, 1::2])
         elif self.input_encoding == "polar":
             real, imag = x[:, 0::2], x[:, 1::2]
-            z = torch.polar(
-                torch.sqrt(real * real + imag * imag + 1e-12), torch.atan2(imag, real)
-            )
+            z = torch.polar(torch.sqrt(real * real + imag * imag + 1e-12), torch.atan2(imag, real))
         elif self.input_encoding == "magnitude":
             real, imag = x[:, 0::2], x[:, 1::2]
             z = torch.sqrt(real * real + imag * imag + 1e-12).to(torch.cfloat)
@@ -222,6 +218,60 @@ class ComplexMLP(nn.Module):
         z = self.layers(z)
         features = complex_to_features(z, self.feature_encoding)
         return self.classifier(features)
+
+
+class GroupAveragedRealMLP(nn.Module):
+    """Rotation-invariant control: average a real MLP's logits over rotations.
+
+    forward(x) = (1/K) * sum_k RealMLP(R(k * 2*pi/K) x). The output is exactly
+    invariant to rotations of the input by any multiple of 2*pi/K, and
+    approximately invariant to arbitrary rotations for large K. This is an
+    architecture-level invariance control for the phase-geometry experiments:
+    it achieves invariance by brute-force group averaging at K times the
+    compute, not by learning. Under anisotropic scaling or translation the
+    averaging no longer commutes with the transform, which the experiments
+    make visible.
+    """
+
+    def __init__(
+        self,
+        width: int = 32,
+        num_classes: int = 2,
+        in_features: int = 2,
+        group_size: int = 8,
+        hidden_sizes: tuple[int, ...] | None = None,
+    ) -> None:
+        super().__init__()
+        if group_size < 1:
+            raise ValueError("group_size must be >= 1.")
+        self.group_size = group_size
+        self.in_features = in_features
+        self.network = RealMLP(
+            width=width,
+            num_classes=num_classes,
+            in_features=in_features,
+            hidden_sizes=hidden_sizes,
+        )
+        angles = [2 * math.pi * k / group_size for k in range(group_size)]
+        rotations = []
+        for angle in angles:
+            rotations.append(
+                torch.tensor(
+                    [[math.cos(angle), -math.sin(angle)], [math.sin(angle), math.cos(angle)]],
+                    dtype=torch.float32,
+                )
+            )
+        self.register_buffer("rotations", torch.stack(rotations))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if x.ndim != 2 or x.shape[1] != self.in_features:
+            raise ValueError(f"Expected input with shape [batch, {self.in_features}].")
+        rotated = torch.einsum("kab,nb->nka", self.rotations.to(x.dtype), x[:, :2])
+        rotated = rotated.permute(1, 0, 2)
+        rest = x[:, 2:].unsqueeze(0).expand(self.group_size, x.shape[0], -1)
+        inputs = torch.cat((rotated, rest), dim=-1) if rest.shape[-1] else rotated
+        logits = self.network(inputs.reshape(-1, self.in_features))
+        return logits.reshape(self.group_size, x.shape[0], -1).mean(dim=0)
 
 
 class RealMLP(nn.Module):
@@ -269,9 +319,7 @@ def match_real_hidden(
     best_gap = float("inf")
     for first in range(4, 257):
         sizes = (first, first)
-        model = RealMLP(
-            in_features=in_features, num_classes=num_classes, hidden_sizes=sizes
-        )
+        model = RealMLP(in_features=in_features, num_classes=num_classes, hidden_sizes=sizes)
         gap = abs(count_parameters(model) - target_parameters)
         if gap < best_gap:
             best_gap = gap

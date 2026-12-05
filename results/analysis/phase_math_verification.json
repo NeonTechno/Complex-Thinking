@@ -1,0 +1,62 @@
+{
+  "rotation_30deg": {
+    "max_magnitude_error": 4.76837158203125e-07,
+    "max_phase_shift_error": 3.019916050561733e-07
+  },
+  "rotation_90deg": {
+    "max_magnitude_error": 0.0,
+    "max_phase_shift_error": 1.7484555314695172e-07
+  },
+  "rotation_137deg": {
+    "max_magnitude_error": 9.5367431640625e-07,
+    "max_phase_shift_error": 3.019916050561733e-07
+  },
+  "rotation_180deg": {
+    "max_magnitude_error": 0.0,
+    "max_phase_shift_error": 3.019916050561733e-07
+  },
+  "rotation_270deg": {
+    "max_magnitude_error": 0.0,
+    "max_phase_shift_error": 3.019916050561733e-07
+  },
+  "uniform_scale_0.4": {
+    "max_phase_error": 2.384185791015625e-07,
+    "max_magnitude_ratio_error": 5.960464477539063e-08
+  },
+  "uniform_scale_2.5": {
+    "max_phase_error": 2.384185791015625e-07,
+    "max_magnitude_ratio_error": 4.76837158203125e-07
+  },
+  "reflection_x": {
+    "max_phase_error": 0.0,
+    "max_magnitude_error": 0.0
+  },
+  "feature_permutation": {
+    "max_phase_error": 3.019916050561733e-07,
+    "max_magnitude_error": 0.0
+  },
+  "anisotropic_scale_sx1.5_sy0.7": {
+    "max_phase_formula_error": 2.384185791015625e-07,
+    "mean_abs_phase_distortion": 0.23526930809020996
+  },
+  "translation_0.1_0.1": {
+    "phase_shift_std": 0.12543363869190216,
+    "max_deviation_from_constant_shift": 1.8148671388626099,
+    "interpretation": "nonzero std proves arg(z+t) is not a constant phase shift"
+  },
+  "translation_1_0.5": {
+    "phase_shift_std": 0.7987774014472961,
+    "max_deviation_from_constant_shift": 3.142563581466675,
+    "interpretation": "nonzero std proves arg(z+t) is not a constant phase shift"
+  },
+  "zero_bias_layer_equivariance_37deg": {
+    "max_phase_shift_error": 4.76837158203125e-07
+  },
+  "zero_bias_layer_equivariance_123deg": {
+    "max_phase_shift_error": 4.76837158203125e-07
+  },
+  "summary": {
+    "n_points": 4087,
+    "all_rotation_magnitude_errors_below_1e-4": true
+  }
+}

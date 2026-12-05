@@ -56,9 +56,7 @@ def make_circles_split(
     factor: float = 0.4,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """Concentric circles; the held-out set is regenerated at a controlled test noise."""
-    x, y = make_circles(
-        n_samples=n_samples, noise=train_noise, random_state=seed, factor=factor
-    )
+    x, y = make_circles(n_samples=n_samples, noise=train_noise, random_state=seed, factor=factor)
     x_train, _, y_train, _ = train_test_split(
         x, y, test_size=test_size, random_state=seed, stratify=y
     )
@@ -143,9 +141,7 @@ def make_conflict_split(
     return _to_tensors(x_train, y[train_idx], x_test, y[test_idx])
 
 
-def _sample_moons_for_labels(
-    labels: np.ndarray, seed: int, noise: float
-) -> np.ndarray:
+def _sample_moons_for_labels(labels: np.ndarray, seed: int, noise: float) -> np.ndarray:
     """Generate moon points whose labels match ``labels`` exactly."""
     rng = np.random.default_rng(seed)
     points = np.empty((labels.shape[0], 2), dtype=float)
@@ -188,8 +184,50 @@ def make_blobs_shift_split(
     return _to_tensors(x_train, y_train, x_test, y_test)
 
 
+def make_quadrants_split(
+    seed: int,
+    train_noise: float = 0.15,
+    test_noise: float = 0.35,
+    n_samples: int = 2400,
+    test_size: float = 0.25,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Gaussian quadrant (XOR) dataset: label = sign(x) XOR sign(y).
+
+    Chosen for the phase-geometry experiments because its label structure is
+    exactly preserved under 180-degree rotation but *flipped* by 90-degree
+    rotations and by reflections. A model that conflates coordinate
+    transformations with label changes is therefore maximally exposed on this
+    dataset, while paired-label evaluation still measures pure representation
+    brittleness.
+    """
+    if train_noise < 0 or test_noise < 0:
+        raise ValueError("Noise levels must be non-negative.")
+    rng = np.random.default_rng(seed)
+    n_per_quadrant = n_samples // 4
+    centers = ((1.0, 1.0), (-1.0, 1.0), (-1.0, -1.0), (1.0, -1.0))
+    xs, ys = [], []
+    for index, (cx, cy) in enumerate(centers):
+        points = rng.normal(0.0, 1.0, size=(n_per_quadrant, 2)) * train_noise * 2.0
+        points[:, 0] += cx
+        points[:, 1] += cy
+        xs.append(points)
+        label = index % 2
+        ys.append(np.full(n_per_quadrant, label, dtype=int))
+    x = np.concatenate(xs, axis=0)
+    y = np.concatenate(ys, axis=0)
+    permutation = rng.permutation(x.shape[0])
+    x, y = x[permutation], y[permutation]
+    x_train, x_test, y_train, y_test = train_test_split(
+        x, y, test_size=test_size, random_state=seed, stratify=y
+    )
+    test_rng = np.random.default_rng(seed + 10_000)
+    x_test = x_test + test_rng.normal(0.0, test_noise, size=x_test.shape)
+    return _to_tensors(x_train, y_train, x_test, y_test)
+
+
 DATASETS = {
     "two_moons": make_moons_split,
+    "quadrants": make_quadrants_split,
     "circles": make_circles_split,
     "spiral": make_spiral_split,
     "conflict": make_conflict_split,
