@@ -1,0 +1,66 @@
+# Experiment G configuration (Complex Cognitive Dynamics).
+#
+# This file is the canonical configuration. The driver
+# `experiments/run_experiment_g.py` parses it with PyYAML when available and
+# otherwise falls back to identical built-in defaults.
+
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+n_samples: 1500
+epochs: 300
+learning_rate: 0.001
+weight_decay: 0.0
+hidden: 32
+belief_decay: 0.85
+belief_threshold: 1.0
+imagination_k: 2
+jobs: 5
+
+datasets:
+  conflict: {task: final, seq_len: 12}
+  temporal: {task: seq, seq_len: 24}
+  counterfactual: {task: explanation, seq_len: 12, n_explanations: 4}
+  misleading: {task: seq, seq_len: 20}
+  multistep: {task: final, seq_len: 24}
+
+core_models:
+  - symbolic_belief_only
+  - real_mlp
+  - real_rnn
+  - real_rnn_matched
+  - real_gru
+  - real_gru_matched
+  - complex_rnn
+  - complex_rnn_phase
+  - complex_belief_rnn
+  - real_belief_rnn
+  - hybrid_ns
+  - hybrid_ns_matched
+  - ccd
+  - imag_real
+  - imag_complex
+  - attn_real
+  - attn_phase
+
+ablation_models:
+  - ccd
+  - ccd_no_phase
+  - ccd_no_magnitude
+  - ccd_no_belief
+  - ccd_no_contradiction
+  - ccd_no_imagination
+  - ccd_no_revision
+  - ccd_no_recurrence
+  - ccd_random_phase
+  - ccd_shuffled_provenance
+
+comparison_pairs:
+  - [complex_rnn, real_rnn_matched]
+  - [complex_rnn, real_gru_matched]
+  - [complex_rnn_phase, real_gru_matched]
+  - [complex_rnn_phase, real_rnn_matched]
+  - [ccd, hybrid_ns_matched]
+  - [ccd, real_rnn_matched]
+  - [complex_belief_rnn, real_belief_rnn]
+  - [hybrid_ns_matched, real_rnn_matched]
+  - [imag_complex, imag_real]
+  - [attn_phase, attn_real]

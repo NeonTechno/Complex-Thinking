@@ -148,6 +148,24 @@ complex-thinking pytorch --demo dense|cnn|sequence
 complex-thinking complex --demo signal|conv|losses
 ```
 
+## Experiment G — Complex Cognitive Dynamics (research branch)
+
+Experiment G investigates whether complex-valued recurrent dynamics improve
+the representation and revision of competing hypotheses: belief
+representation, contradiction handling, counterfactual imagination and
+belief revision, on five controlled synthetic evidence datasets with
+parameter-matched real baselines, a hybrid neuro-symbolic model, 10
+ablations and seed-joined paired statistics.
+
+This is a research investigation, not an established result. The protocol,
+architecture, datasets, statistical methodology and honesty rules are
+documented in [docs/EXPERIMENT_G.md](docs/EXPERIMENT_G.md) and
+[docs/COMPLEX_COGNITIVE_DYNAMICS.md](docs/COMPLEX_COGNITIVE_DYNAMICS.md).
+Executed-run metrics, statistical tests and the research report live in
+`results/experiment_g/` (see `RESEARCH_REPORT.md` there), figures in
+`figures/experiment_g/`, and the drivers in `experiments/run_experiment_g.py`
+plus `experiments/experiment_g/config.yaml`.
+
 ## Status
 
 **Status:** Executed research programme (2026-12-04 experiment cycle) + unified lab expansion

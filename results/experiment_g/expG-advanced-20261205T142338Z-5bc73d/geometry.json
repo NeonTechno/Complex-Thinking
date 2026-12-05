@@ -1,0 +1,24 @@
+{
+  "conflict": {
+    "mean_cos_phase_same_group": 0.811141848564148,
+    "mean_cos_phase_diff_group": -0.1365148425102234,
+    "mean_phase_distance_same_group": 0.5817868113517761,
+    "mean_phase_distance_diff_group": 1.7165554761886597,
+    "mean_magnitude_gap_same_group": 0.6922022700309753,
+    "mean_magnitude_gap_diff_group": 0.7928844094276428,
+    "n_pairs_same": 1813,
+    "n_pairs_diff": 5327,
+    "permutation_p_value": 0.004975124262273312
+  },
+  "counterfactual": {
+    "mean_cos_phase_same_group": 0.4324411153793335,
+    "mean_cos_phase_diff_group": -0.07934630662202835,
+    "mean_phase_distance_same_group": 1.0825788974761963,
+    "mean_phase_distance_diff_group": 1.652463674545288,
+    "mean_magnitude_gap_same_group": 0.6613128781318665,
+    "mean_magnitude_gap_diff_group": 0.6787944436073303,
+    "n_pairs_same": 1768,
+    "n_pairs_diff": 5372,
+    "permutation_p_value": 0.004975124262273312
+  }
+}
