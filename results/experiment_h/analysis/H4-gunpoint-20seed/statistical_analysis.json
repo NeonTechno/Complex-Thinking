@@ -1,0 +1,82 @@
+{
+  "source_run": "results/runs/H4-gunpoint-20seed",
+  "key_fields": [
+    "model"
+  ],
+  "permutations": 10000,
+  "n_comparisons": 0,
+  "comparisons": [],
+  "costs": [
+    {
+      "model": "raw_real",
+      "parameters": 5954,
+      "mean_training_seconds_per_fit": 0.20292,
+      "n_rows": 20
+    },
+    {
+      "model": "raw_real_matched",
+      "parameters": 3098,
+      "mean_training_seconds_per_fit": 0.190125,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_complex",
+      "parameters": 11554,
+      "mean_training_seconds_per_fit": 0.594215,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_learned",
+      "parameters": 474634,
+      "mean_training_seconds_per_fit": 1.9574749999999999,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_mag",
+      "parameters": 12034,
+      "mean_training_seconds_per_fit": 0.22730500000000003,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_mag_matched",
+      "parameters": 6139,
+      "mean_training_seconds_per_fit": 0.218695,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_mag_only",
+      "parameters": 11554,
+      "mean_training_seconds_per_fit": 0.6093249999999999,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_phase_only",
+      "parameters": 11554,
+      "mean_training_seconds_per_fit": 0.610395,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_polar",
+      "parameters": 11586,
+      "mean_training_seconds_per_fit": 0.64239,
+      "n_rows": 20
+    },
+    {
+      "model": "stft_real_polar",
+      "parameters": 33794,
+      "mean_training_seconds_per_fit": 0.43248,
+      "n_rows": 20
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "processor": "",
+    "cuda_available": false,
+    "git_commit": "26649a1138df5bdb0d9476dca2addae3a694d82b",
+    "timestamp_utc": "2026-12-06T14:23:15Z"
+  }
+}

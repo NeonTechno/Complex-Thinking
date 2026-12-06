@@ -1,0 +1,124 @@
+{
+  "experiment": "phase_geometry_F",
+  "models": [
+    "real",
+    "real_matched",
+    "complex",
+    "complex_phase",
+    "complex_phase_only",
+    "complex_no_phase",
+    "real_polar",
+    "real_polar_matched",
+    "real_group_avg"
+  ],
+  "datasets": [
+    "two_moons",
+    "circles",
+    "spiral"
+  ],
+  "settings": [
+    "unseen_rotation",
+    "single_transforms",
+    "combined_shift",
+    "mixed_rotation"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "n_seeds": 20,
+  "seed_start": 0,
+  "rotation_grid": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0,
+    180.0,
+    210.0,
+    240.0,
+    270.0,
+    300.0,
+    330.0
+  ],
+  "mixed_train_angles": [
+    0.0,
+    30.0,
+    90.0,
+    150.0,
+    210.0,
+    270.0,
+    330.0
+  ],
+  "mixed_heldout_angles": [
+    60.0,
+    120.0,
+    180.0,
+    240.0,
+    300.0
+  ],
+  "scale_grid": [
+    0.5,
+    0.75,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "epochs": 100,
+  "width": 32,
+  "depth": 2,
+  "learning_rate": 0.001,
+  "train_noise": 0.15,
+  "test_noise": 0.35,
+  "n_samples": 2400,
+  "settings_definition": {
+    "same_distribution": {
+      "training": "original"
+    },
+    "unseen_rotation": {
+      "training": "original"
+    },
+    "unseen_scale": {
+      "training": "original"
+    },
+    "single_transforms": {
+      "training": "original"
+    },
+    "combined_shift": {
+      "training": "original"
+    },
+    "mixed_rotation": {
+      "training": "mixed_angles"
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "processor": "",
+    "cuda_available": false,
+    "git_commit": "26649a1138df5bdb0d9476dca2addae3a694d82b",
+    "timestamp_utc": "2026-12-06T14:17:48Z"
+  }
+}

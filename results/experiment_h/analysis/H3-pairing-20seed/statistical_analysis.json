@@ -1,0 +1,54 @@
+{
+  "source_run": "results/runs/H3-pairing-20seed",
+  "key_fields": [
+    "dataset",
+    "strategy",
+    "condition"
+  ],
+  "permutations": 10000,
+  "n_comparisons": 0,
+  "comparisons": [],
+  "costs": [
+    {
+      "model": "complex",
+      "parameters": 2498,
+      "mean_training_seconds_per_fit": NaN,
+      "n_rows": 960
+    },
+    {
+      "model": "complex_learned_pairing",
+      "parameters": 2518,
+      "mean_training_seconds_per_fit": NaN,
+      "n_rows": 120
+    },
+    {
+      "model": "complex_phase",
+      "parameters": 2562,
+      "mean_training_seconds_per_fit": NaN,
+      "n_rows": 960
+    },
+    {
+      "model": "real",
+      "parameters": 4610,
+      "mean_training_seconds_per_fit": NaN,
+      "n_rows": 120
+    },
+    {
+      "model": "real_matched",
+      "parameters": 2486,
+      "mean_training_seconds_per_fit": NaN,
+      "n_rows": 120
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "processor": "",
+    "cuda_available": false,
+    "git_commit": "26649a1138df5bdb0d9476dca2addae3a694d82b",
+    "timestamp_utc": "2026-12-06T14:23:07Z"
+  }
+}

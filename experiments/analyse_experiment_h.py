@@ -77,7 +77,8 @@ def cost_table(rows: list[dict]) -> list[dict]:
         model = row["model"]
         entry = costs.setdefault(model, {"parameters": set(), "training_seconds": [], "n_rows": 0})
         entry["parameters"].add(int(row["parameters"]))
-        entry["training_seconds"].append(float(row["training_seconds"]))
+        if "training_seconds" in row:
+            entry["training_seconds"].append(float(row["training_seconds"]))
         entry["n_rows"] += 1
     table = []
     for model, entry in sorted(costs.items()):

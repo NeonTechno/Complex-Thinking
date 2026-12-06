@@ -51,7 +51,7 @@ from complex_thinking.transforms import (
     translate,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 EXTENDED_MODELS = [
     "real",

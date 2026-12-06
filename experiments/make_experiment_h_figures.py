@@ -25,7 +25,7 @@ from complex_thinking.experiment import RunConfig, build_model, set_seed, train_
 from complex_thinking.data import get_dataset
 from complex_thinking.noise_geometry import NOISE_LEVELS, NOISE_LEVEL_ORDER, NOISE_TYPES, apply_noise, to_complex
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 FIGURE_DIR = REPO_ROOT / "figures" / "experiment_h"
 
 MODEL_COLORS = {
@@ -306,7 +306,7 @@ def latent_geometry_probe(dataset: str = "two_moons", seed: int = 0, output_json
                     torch.exp(1j * (torch.angle(z_noisy) - torch.angle(z_clean))).mean().abs()
                 ),
                 "hidden_phase_deviation_std": [
-                    float(circular_std(angular_difference(p, p_clean)))
+                    float(circular_std(angular_difference(p, p_clean).reshape(-1)))
                     for p, p_clean in zip(phases, clean_phases, strict=True)
                 ],
                 "hidden_magnitude_relative_change": [
@@ -382,7 +382,7 @@ def main() -> None:
         figure_pairing(Path(args.h3_run_dir))
     if Path(args.h4_run_dir).exists():
         figure_gunpoint(Path(args.h4_run_dir))
-    if Path(args.h5_run_dir).exists():
+    if (Path(args.h5_run_dir) / "metrics.csv").exists():
         figure_transforms(Path(args.h5_run_dir))
     if not args.skip_latent_probe:
         for dataset in ("two_moons", "spiral"):
