@@ -1,8 +1,6 @@
 """Reproducibility and analysis-protocol tests for Experiment H."""
 
-import csv
 
-import torch
 
 from experiments.experiment_h.feature_pairing import run_job as run_pairing_job
 from experiments.experiment_h.noise_geometry_analysis import build_configuration_table

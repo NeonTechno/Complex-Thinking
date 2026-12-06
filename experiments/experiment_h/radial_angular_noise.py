@@ -13,7 +13,6 @@ H2 can join performance deltas to noise geometry without rerunning anything.
 
 import argparse
 import csv
-import json
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -34,7 +33,6 @@ from complex_thinking.metrics import classification_metrics
 from complex_thinking.models import count_parameters
 from complex_thinking.noise_geometry import (
     NOISE_LEVELS,
-    NOISE_LEVEL_ORDER,
     NOISE_TYPES,
     apply_noise,
     geometry_statistics,

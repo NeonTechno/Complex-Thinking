@@ -115,9 +115,12 @@ Part A reruns the Experiment F driver unchanged with the extended model set
 training). Part B trains rotation-augmented variants (every epoch each
 training point is rotated by a fresh uniform angle; same epoch budget) and
 evaluates the clean-accuracy vs transformation-robustness trade-off,
-including a noise-plus-rotation condition. Rotation is label-preserving for
-circles and the two-arm spiral but **not** for two-moons, which Part B
-makes visible.
+including a noise-plus-rotation condition. Per-sample rotation is exactly
+label-preserving only for circles (rotationally symmetric); on two-moons it
+destroys part of the class information (augmented identity accuracy drops
+from ~0.89 to ~0.73 for real models); on the spiral it destroys essentially
+all of it (every model falls to chance), because the class is defined by the
+radius–angle relation that rotation breaks. Part B makes this visible.
 
 Driver: `experiments/experiment_h/transformation_generalisation.py`.
 

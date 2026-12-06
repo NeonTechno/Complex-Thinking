@@ -24,7 +24,6 @@ feature order (pairing robustness), and matched-energy cartesian noise.
 
 import argparse
 import csv
-import json
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -36,7 +35,6 @@ import torch
 from complex_thinking.analysis import aggregate
 from complex_thinking.data import make_moons_split
 from complex_thinking.experiment import (
-    MODEL_PRESETS,
     RunConfig,
     build_model,
     set_seed,
@@ -169,9 +167,7 @@ def run_job(payload: dict) -> dict:
     reference = x_train
     n_features = x_train.shape[1]
 
-    plans: list[dict] = []
-    for entry in pairing_configs(n_features, reference, seed):
-        plans.append(entry)
+    plans: list[dict] = list(pairing_configs(n_features, reference, seed))
     for transform_name, transform_fn in (
         ("orthogonal", lambda data: orthogonal_transform(data, seed=seed)),
         ("pca", lambda data: pca_transform(data, seed=seed)[0]),
@@ -197,7 +193,7 @@ def run_job(payload: dict) -> dict:
                 prepare = plan["transform"]
             else:
                 indices = plan["indices"]
-                prepare = lambda data: apply_pairing(data, indices)
+                prepare = lambda data, idx=indices: apply_pairing(data, idx)
             train_model(
                 model,
                 prepare(x_train),
@@ -205,17 +201,17 @@ def run_job(payload: dict) -> dict:
                 epochs=config.epochs,
                 learning_rate=config.learning_rate,
             )
-            for row in evaluate_conditions(model, x_test, y_test, seed, prepare):
-                rows.append(
-                    {
-                        "dataset": dataset,
-                        "model": model_name,
-                        "strategy": plan["strategy"],
-                        "seed": seed,
-                        "parameters": parameter_count,
-                        **row,
-                    }
-                )
+            rows.extend(
+                {
+                    "dataset": dataset,
+                    "model": model_name,
+                    "strategy": plan["strategy"],
+                    "seed": seed,
+                    "parameters": parameter_count,
+                    **row,
+                }
+                for row in evaluate_conditions(model, x_test, y_test, seed, prepare)
+            )
     return rows
 
 

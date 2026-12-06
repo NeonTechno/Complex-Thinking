@@ -31,11 +31,9 @@ import torch
 from complex_thinking.analysis import aggregate
 from complex_thinking.data import get_dataset
 from complex_thinking.experiment import (
-    MODEL_PRESETS,
     RunConfig,
     build_model,
     set_seed,
-    train_model,
 )
 from complex_thinking.metrics import classification_metrics
 from complex_thinking.models import count_parameters

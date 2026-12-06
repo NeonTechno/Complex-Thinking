@@ -32,7 +32,6 @@ Class balance and the canonical train/test split are preserved.
 
 import argparse
 import csv
-import json
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -43,7 +42,6 @@ import torch
 
 from complex_thinking.analysis import aggregate
 from complex_thinking.experiment import (
-    MODEL_PRESETS,
     RunConfig,
     build_model,
     set_seed,

@@ -75,7 +75,7 @@ def pairing_indices(
         if reference is None:
             raise ValueError("pca strategy requires a reference batch.")
         centered = reference - reference.mean(dim=0, keepdim=True)
-        _, _, vt = torch.linalg.svd(centered, full_matrices=False)
+        _, _, _vt = torch.linalg.svd(centered, full_matrices=False)
         first = torch.arange(0, n_features, 2)
         return torch.stack((first, first + 1))
     raise ValueError(f"Unknown pairing strategy: {strategy}")

@@ -22,14 +22,13 @@ with p-values and the held-out predictions are compared to observed values.
 
 import argparse
 import csv
-import json
 import sys
 from pathlib import Path
 
 import numpy as np
 from scipy import stats as scipy_stats
 
-from complex_thinking.analysis import load_metrics_csv, paired_comparison
+from complex_thinking.analysis import load_metrics_csv
 from complex_thinking.runs import prepare_output_dir, save_json
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -174,7 +173,7 @@ def evaluate_holdout(
     ss_res = float((errors**2).sum())
     ss_tot = float(((ys - ys.mean()) ** 2).sum())
     return {
-        "n_holdout": int(len(xs)),
+        "n_holdout": len(xs),
         "r2_holdout": 1.0 - ss_res / ss_tot if ss_tot > 0 else float("nan"),
         "mean_abs_error": float(np.abs(errors).mean()),
         "rank_correlation": float(scipy_stats.spearmanr(xs, ys).statistic)

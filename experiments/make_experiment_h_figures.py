@@ -20,10 +20,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from complex_thinking.circular import angular_difference, circular_std, wrap_to_pi
-from complex_thinking.experiment import RunConfig, build_model, set_seed, train_model
+from complex_thinking.circular import angular_difference, circular_std
 from complex_thinking.data import get_dataset
-from complex_thinking.noise_geometry import NOISE_LEVELS, NOISE_LEVEL_ORDER, NOISE_TYPES, apply_noise, to_complex
+from complex_thinking.experiment import RunConfig, build_model, set_seed, train_model
+from complex_thinking.noise_geometry import (
+    NOISE_LEVEL_ORDER,
+    NOISE_LEVELS,
+    NOISE_TYPES,
+    apply_noise,
+    to_complex,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FIGURE_DIR = REPO_ROOT / "figures" / "experiment_h"
@@ -209,32 +215,34 @@ def figure_gunpoint(h4_dir: Path) -> None:
 
 
 def figure_transforms(h5_dir: Path) -> None:
-    rows = read_metrics(h5_dir / "metrics.csv")
-    stats = collect_accuracy(rows, ("dataset", "model", "transform"))
-    datasets = sorted({k[0] for k in stats})
-    models = [m for m in MODEL_COLORS if m != "real_group_avg"]
-    fig, axes = plt.subplots(1, len(datasets), figsize=(6.5 * len(datasets), 5), sharey=True)
-    axes = np.atleast_1d(axes)
-    for ax, dataset in zip(axes, datasets):
-        for model in models:
-            angles = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]
-            xs, ys = [], []
-            for angle in angles:
-                key = (dataset, model, f"rot_{angle}")
-                if key in stats:
-                    xs.append(angle)
-                    ys.append(stats[key][0])
-            if xs:
-                ax.plot(xs, ys, marker="o", ms=3, color=MODEL_COLORS[model], label=MODEL_LABELS[model])
-        ax.set_title(dataset)
-        ax.set_xlabel("held-out rotation (degrees)")
-        ax.set_ylim(0.3, 1.02)
-    axes[0].set_ylabel("accuracy")
-    axes[0].legend(fontsize=7)
-    fig.suptitle("Experiment H5a: rotation generalisation of the extended model set")
-    fig.tight_layout()
-    fig.savefig(FIGURE_DIR / "h5_rotation_generalisation.png", dpi=150)
-    plt.close(fig)
+    metrics_path = h5_dir / "metrics.csv"
+    if metrics_path.exists():
+        rows = read_metrics(metrics_path)
+        stats = collect_accuracy(rows, ("dataset", "model", "transform"))
+        datasets = sorted({k[0] for k in stats})
+        models = [m for m in MODEL_COLORS if m != "real_group_avg"]
+        fig, axes = plt.subplots(1, len(datasets), figsize=(6.5 * len(datasets), 5), sharey=True)
+        axes = np.atleast_1d(axes)
+        for ax, dataset in zip(axes, datasets):
+            for model in models:
+                angles = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]
+                xs, ys = [], []
+                for angle in angles:
+                    key = (dataset, model, f"rot_{angle}")
+                    if key in stats:
+                        xs.append(angle)
+                        ys.append(stats[key][0])
+                if xs:
+                    ax.plot(xs, ys, marker="o", ms=3, color=MODEL_COLORS[model], label=MODEL_LABELS[model])
+            ax.set_title(dataset)
+            ax.set_xlabel("held-out rotation (degrees)")
+            ax.set_ylim(0.3, 1.02)
+        axes[0].set_ylabel("accuracy")
+        axes[0].legend(fontsize=7)
+        fig.suptitle("Experiment H5a: rotation generalisation of the extended model set")
+        fig.tight_layout()
+        fig.savefig(FIGURE_DIR / "h5_rotation_generalisation.png", dpi=150)
+        plt.close(fig)
 
     aug_path = h5_dir / "metrics_augmentation.csv"
     if aug_path.exists():
@@ -277,7 +285,7 @@ def latent_geometry_probe(dataset: str = "two_moons", seed: int = 0, output_json
     """Train one complex_phase model and probe hidden phase/magnitude dynamics."""
     set_seed(seed)
     config = RunConfig(dataset=dataset, epochs=100, width=32, depth=2)
-    x_train, y_train, x_test, y_test = get_dataset(dataset, seed, **config.dataset_kwargs())
+    x_train, y_train, x_test, _ = get_dataset(dataset, seed, **config.dataset_kwargs())
     model = build_model("complex_phase", config, in_features=2)
     train_model(model, x_train, y_train, epochs=100, learning_rate=1e-3)
     model.eval()
@@ -323,7 +331,6 @@ def latent_geometry_probe(dataset: str = "two_moons", seed: int = 0, output_json
 def figure_latent_geometry(probe: dict) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
     levels = NOISE_LEVEL_ORDER[1:]
-    n_types = len(NOISE_TYPES)
     ax = axes[0]
     for index, noise_type in enumerate(NOISE_TYPES):
         ys = [
@@ -382,8 +389,9 @@ def main() -> None:
         figure_pairing(Path(args.h3_run_dir))
     if Path(args.h4_run_dir).exists():
         figure_gunpoint(Path(args.h4_run_dir))
-    if (Path(args.h5_run_dir) / "metrics.csv").exists():
-        figure_transforms(Path(args.h5_run_dir))
+    h5_dir = Path(args.h5_run_dir)
+    if (h5_dir / "metrics.csv").exists() or (h5_dir / "metrics_augmentation.csv").exists():
+        figure_transforms(h5_dir)
     if not args.skip_latent_probe:
         for dataset in ("two_moons", "spiral"):
             probe = latent_geometry_probe(dataset=dataset)

@@ -28,6 +28,7 @@ C10 count_parameters(LearnedPairingMLP) equals the projection parameters
     plus the inner ComplexMLP parameters.
 """
 
+import itertools
 import json
 import math
 import sys
@@ -42,7 +43,6 @@ from complex_thinking.noise_geometry import (
     NOISE_TYPES,
     angular_sigma,
     apply_noise,
-    geometry_statistics,
     representation_distortion,
 )
 from complex_thinking.pairing import apply_pairing, pairing_indices
@@ -145,7 +145,7 @@ def check_c7() -> dict:
         predicted = (torch.conj(z) * dz).imag / (z.abs() ** 2)
         error = float((actual - predicted).norm() / actual.norm())
         relative_errors.append(error)
-    decreasing = all(a > b for a, b in zip(relative_errors, relative_errors[1:]))
+    decreasing = all(a > b for a, b in itertools.pairwise(relative_errors))
     return {"relative_errors": relative_errors, "decreasing": decreasing, "pass": decreasing and relative_errors[-1] < 0.05}
 
 

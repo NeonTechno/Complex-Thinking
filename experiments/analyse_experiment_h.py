@@ -13,7 +13,6 @@ Outputs are written to results/experiment_h/analysis/<run-id>/.
 
 import argparse
 import csv
-import json
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -86,7 +85,7 @@ def cost_table(rows: list[dict]) -> list[dict]:
         table.append(
             {
                 "model": model,
-                "parameters": sorted(entry["parameters"])[0],
+                "parameters": min(entry["parameters"]),
                 "mean_training_seconds_per_fit": float(np.mean(seconds)) if seconds else float("nan"),
                 "n_rows": entry["n_rows"],
             }
