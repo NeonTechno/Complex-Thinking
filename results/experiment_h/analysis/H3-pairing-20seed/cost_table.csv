@@ -1,0 +1,6 @@
+model,parameters,mean_training_seconds_per_fit,n_rows
+complex,2498,nan,960
+complex_learned_pairing,2518,nan,120
+complex_phase,2562,nan,960
+real,4610,nan,120
+real_matched,2486,nan,120

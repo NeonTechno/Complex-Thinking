@@ -1,0 +1,73 @@
+{
+  "C1_radial_preserves_phase": {
+    "max_phase_deviation_surviving_points": 2.384185791015625e-07,
+    "origin_crossing_rate": 0.14262999594211578,
+    "pass": true
+  },
+  "C2_angular_preserves_magnitude": {
+    "max_magnitude_deviation": 2.384185791015625e-07,
+    "pass": true
+  },
+  "C3_energy_calibration": {
+    "max_calibration_error": 1.7881393432617188e-07,
+    "pass": true,
+    "detail": {
+      "radial_very_low": 1.6391277311150754e-09,
+      "radial_moderate": 3.129243850152896e-08,
+      "radial_high": 0.0,
+      "radial_extreme": 0.0,
+      "angular_very_low": 1.6391277311150754e-09,
+      "angular_moderate": 1.3411045080014006e-08,
+      "angular_high": 5.960464477539063e-08,
+      "angular_extreme": 1.1920928955078125e-07,
+      "combined_very_low": 2.2351741811588166e-10,
+      "combined_moderate": 5.960464483090178e-09,
+      "combined_high": 5.960464477539063e-08,
+      "combined_extreme": 1.7881393432617188e-07,
+      "cartesian_very_low": 2.0861625673468387e-09,
+      "cartesian_moderate": 5.960464483090178e-09,
+      "cartesian_high": 5.960464477539063e-08,
+      "cartesian_extreme": 1.1920928955078125e-07
+    }
+  },
+  "C4_angular_sigma_formula": {
+    "max_formula_error": 0.0022658348083497426,
+    "pass": true
+  },
+  "C5_wrap_principal_branch": {
+    "in_principal_branch": true,
+    "idempotent": true,
+    "pass": true
+  },
+  "C6_circular_variance_identity": {
+    "circular_variance_concentrated": 0.0012500832301195475,
+    "circular_variance_uniform": 0.999844994522838,
+    "circular_std_concentrated": 0.05001730172537316,
+    "wrapped_normal_identity_error": 1.730172537315472e-05,
+    "pass": true
+  },
+  "C7_cartesian_phase_amplification": {
+    "relative_errors": [
+      0.04541471228003502,
+      0.009067874401807785,
+      0.0018152926350012422
+    ],
+    "decreasing": true,
+    "pass": true
+  },
+  "C8_magnitude_feature_angular_invariance": {
+    "magnitude_distortion": 6.263382594213305e-16,
+    "phase_distortion": 0.4996470703125,
+    "pass": true
+  },
+  "C9_pairing_is_permutation": {
+    "multiset_preserved": true,
+    "pairs_partition_features": true,
+    "pass": true
+  },
+  "C10_learned_pairing_parameter_count": {
+    "total": 346,
+    "expected": 346,
+    "pass": true
+  }
+}

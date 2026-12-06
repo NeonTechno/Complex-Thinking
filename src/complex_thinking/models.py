@@ -220,6 +220,101 @@ class ComplexMLP(nn.Module):
         return self.classifier(features)
 
 
+class PolarFeatureMLP(nn.Module):
+    """Real MLP on explicit polar features (log r, cos theta, sin theta) per pair.
+
+    This is the critical control for Experiment H: it receives exactly the
+    same per-pair information that the complex model's phase-and-magnitude
+    readout exposes (``polar_cossin``), but performs no complex-valued
+    arithmetic. in_features real inputs are grouped into in_features // 2
+    pairs, each contributing three real features, so the effective input
+    dimension is 3 * in_features // 2. With the "phase_only" variant only
+    (cos theta, sin theta) are kept, matching the complex phase-only model's
+    readout input.
+    """
+
+    def __init__(
+        self,
+        width: int = 32,
+        num_classes: int = 2,
+        in_features: int = 2,
+        depth: int = 2,
+        variant: str = "polar_cossin",
+    ) -> None:
+        super().__init__()
+        if variant not in ("polar_cossin", "phase_only", "magnitude_only"):
+            raise ValueError(f"Unknown polar variant: {variant}")
+        if in_features % 2 != 0:
+            raise ValueError("in_features must be even to form complex pairs.")
+        self.in_features = in_features
+        self.variant = variant
+        per_pair = {"polar_cossin": 3, "phase_only": 2, "magnitude_only": 1}[variant]
+        hidden: list[nn.Module] = []
+        current = per_pair * (in_features // 2)
+        for _ in range(depth):
+            hidden.append(nn.Linear(current, 2 * width))
+            hidden.append(nn.GELU())
+            current = 2 * width
+        hidden.append(nn.Linear(current, num_classes))
+        self.network = nn.Sequential(*hidden)
+
+    def polar_features(self, x: torch.Tensor) -> torch.Tensor:
+        if x.ndim != 2 or x.shape[1] != self.in_features:
+            raise ValueError(f"Expected input with shape [batch, {self.in_features}].")
+        a, b = x[:, 0::2], x[:, 1::2]
+        r = torch.sqrt(a * a + b * b + 1e-12)
+        theta = torch.atan2(b, a)
+        if self.variant == "polar_cossin":
+            return torch.cat(
+                (torch.log1p(r), torch.cos(theta), torch.sin(theta)), dim=-1
+            )
+        if self.variant == "phase_only":
+            return torch.cat((torch.cos(theta), torch.sin(theta)), dim=-1)
+        return torch.log1p(r)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.network(self.polar_features(x))
+
+
+class LearnedPairingMLP(nn.Module):
+    """Learned feature pairing: real linear projection, then complex formation.
+
+    A trainable real linear layer mixes the raw input features into 2K
+    channels that are subsequently interpreted as K complex numbers by a
+    ComplexMLP. Unlike index-based pairings this lets the network choose its
+    own pairing at the cost of 2 * in_features * K additional parameters,
+    which must be accounted for in any fairness comparison.
+    """
+
+    def __init__(
+        self,
+        width: int = 32,
+        num_classes: int = 2,
+        in_features: int = 2,
+        depth: int = 2,
+        n_complex: int | None = None,
+        **complex_kwargs: object,
+    ) -> None:
+        super().__init__()
+        if in_features % 2 != 0:
+            raise ValueError("in_features must be even to form complex pairs.")
+        self.in_features = in_features
+        self.n_complex = n_complex if n_complex is not None else in_features // 2
+        self.projection = nn.Linear(in_features, 2 * self.n_complex)
+        self.complex_mlp = ComplexMLP(
+            width=width,
+            num_classes=num_classes,
+            in_features=2 * self.n_complex,
+            depth=depth,
+            **complex_kwargs,
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if x.ndim != 2 or x.shape[1] != self.in_features:
+            raise ValueError(f"Expected input with shape [batch, {self.in_features}].")
+        return self.complex_mlp(self.projection(x))
+
+
 class GroupAveragedRealMLP(nn.Module):
     """Rotation-invariant control: average a real MLP's logits over rotations.
 

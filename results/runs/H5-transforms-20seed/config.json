@@ -1,0 +1,60 @@
+{
+  "experiment": "H5_transformation_generalisation",
+  "part_a": {
+    "driver": "experiments/run_phase_geometry.py",
+    "models": [
+      "real",
+      "real_matched",
+      "complex",
+      "complex_phase",
+      "complex_phase_only",
+      "complex_no_phase",
+      "real_polar",
+      "real_polar_matched",
+      "real_group_avg"
+    ],
+    "settings": [
+      "unseen_rotation",
+      "single_transforms",
+      "combined_shift",
+      "mixed_rotation"
+    ],
+    "datasets": [
+      "two_moons",
+      "circles",
+      "spiral"
+    ],
+    "n_seeds": 20,
+    "seed_start": 0
+  },
+  "part_b": {
+    "models": [
+      "real",
+      "real_matched",
+      "complex",
+      "complex_phase",
+      "real_polar"
+    ],
+    "datasets": [
+      "two_moons",
+      "circles",
+      "spiral"
+    ],
+    "augmentation": "uniform random rotation per sample per epoch, [0, 360) degrees",
+    "n_seeds": 20,
+    "seed_start": 0,
+    "note": "rotation is label-preserving for circles and the two-arm spiral but not for two_moons"
+  },
+  "epochs": 100,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "processor": "",
+    "cuda_available": false,
+    "git_commit": "26649a1138df5bdb0d9476dca2addae3a694d82b",
+    "timestamp_utc": "2026-12-06T14:17:45Z"
+  }
+}
