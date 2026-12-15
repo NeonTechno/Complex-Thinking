@@ -116,6 +116,32 @@ n within this range.
 - **Status:** executed and analysed on the experiment branch; conclusions
   and caveats in `results/experiment_g/RESEARCH_REPORT.md`.
 
+## H — Phase Geometry, Noise Anisotropy & Learned Representations
+(`experiment/phase-noise-geometry` branch)
+
+- **Question:** can we predict when phase-aware representations beat
+  parameter-matched real models by measuring the geometry of the noise
+  (radial vs angular vs Cartesian) and the features, instead of running
+  every configuration? Does the Experiment F advantage survive higher-
+  dimensional feature pairing and transfer to a real signal dataset?
+- **Config:** energy-matched noise families (rho = 0.01/0.1/0.5/1.0,
+  exact bisection calibration), three synthetic datasets plus UCR GunPoint,
+  20 seeds, frozen F hyperparameters, paired statistics with Holm
+  correction; explicit polar-feature real models and learned pairing as
+  fairness controls; 10 numerical verification checks for all mathematical
+  claims.
+- **Executed:** yes, locally (CPU): H1 (3 datasets x 20 seeds x 8 models
+  x 17 conditions), H2 predictor analysis, H3 pairing (2 datasets x 20
+  seeds x ~20 configurations), H4 GunPoint (10 representations x 20 seeds),
+  H5 transformation generalisation + rotation augmentation, input-phase
+  ablations, latent-geometry probes.
+- **Artifacts:** `results/experiment_h/` (raw per-seed metrics in
+  `results/runs/H*`, analysis JSON/CSV, `RESEARCH_REPORT.md`),
+  `figures/experiment_h/`, `docs/EXPERIMENT_H.md`, drivers in
+  `experiments/experiment_h/`, tests in `tests/experiment_h/`.
+- **Status:** executed and analysed on the experiment branch; conclusions
+  and caveats in `results/experiment_h/RESEARCH_REPORT.md`.
+
 ## Proposed, not yet executed
 
 - JAX complex-valued MLP benchmark (extra exists, integration code does not).

@@ -13,6 +13,8 @@ from complex_thinking.metrics import classification_metrics
 from complex_thinking.models import (
     ComplexMLP,
     GroupAveragedRealMLP,
+    LearnedPairingMLP,
+    PolarFeatureMLP,
     RealMLP,
     count_parameters,
     match_real_hidden,
@@ -35,6 +37,11 @@ MODEL_PRESETS: dict[str, dict] = {
     "complex_polar_weights": {"kind": "complex", "param_mode": "polar"},
     "real_matched": {"kind": "real", "param_match": True},
     "real_group_avg": {"kind": "real_group_avg", "group_size": 8},
+    "real_polar": {"kind": "real_polar", "variant": "polar_cossin"},
+    "real_polar_matched": {"kind": "real_polar", "variant": "polar_cossin", "param_match": True},
+    "real_polar_phase_only": {"kind": "real_polar", "variant": "phase_only"},
+    "real_polar_magnitude_only": {"kind": "real_polar", "variant": "magnitude_only"},
+    "complex_learned_pairing": {"kind": "learned_pairing"},
 }
 
 
@@ -158,6 +165,49 @@ def build_model(
             num_classes=num_classes,
             in_features=in_features,
             group_size=group_size,
+        )
+    if kind == "real_polar":
+        variant = options.pop("variant", "polar_cossin")
+        width = config.width
+        if param_match:
+            complex_options = resolve_model_kwargs("complex", config)
+            complex_options.pop("kind")
+            complex_probe = ComplexMLP(
+                width=config.width,
+                num_classes=num_classes,
+                in_features=in_features,
+                depth=config.depth,
+                **complex_options,
+            )
+            target = count_parameters(complex_probe)
+            best_gap = float("inf")
+            for candidate in range(4, 257):
+                probe = PolarFeatureMLP(
+                    width=candidate,
+                    num_classes=num_classes,
+                    in_features=in_features,
+                    depth=config.depth,
+                    variant=variant,
+                )
+                gap = abs(count_parameters(probe) - target)
+                if gap < best_gap:
+                    best_gap = gap
+                    width = candidate
+        return PolarFeatureMLP(
+            width=width,
+            num_classes=num_classes,
+            in_features=in_features,
+            depth=config.depth,
+            variant=variant,
+        )
+    if kind == "learned_pairing":
+        options.pop("param_match", None)
+        return LearnedPairingMLP(
+            width=config.width,
+            num_classes=num_classes,
+            in_features=in_features,
+            depth=config.depth,
+            **options,
         )
     return ComplexMLP(
         width=config.width,

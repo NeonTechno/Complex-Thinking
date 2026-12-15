@@ -1,0 +1,234 @@
+{
+  "candidate_predictors": [
+    "predictor_magnitude_over_phase",
+    "predictor_phase_over_cartesian",
+    "angular_radial_ratio",
+    "phase_stability",
+    "magnitude_cv",
+    "snr",
+    "distortion_phase",
+    "distortion_magnitude"
+  ],
+  "correlations_train_configs": [
+    {
+      "predictor": "predictor_magnitude_over_phase",
+      "n_configs": 24,
+      "spearman_rho": -0.11353820044184622,
+      "spearman_p": 0.5973317256755175,
+      "pearson_r": -0.12104039193974908,
+      "pearson_p": 0.5731642705330698
+    },
+    {
+      "predictor": "predictor_phase_over_cartesian",
+      "n_configs": 24,
+      "spearman_rho": -0.039301684768331374,
+      "spearman_p": 0.8553239642042952,
+      "pearson_r": 0.37447108969325,
+      "pearson_p": 0.0714132240445746
+    },
+    {
+      "predictor": "angular_radial_ratio",
+      "n_configs": 24,
+      "spearman_rho": 0.10218438039766159,
+      "spearman_p": 0.6346997773894514,
+      "pearson_r": 0.15324548547392802,
+      "pearson_p": 0.4746654249695396
+    },
+    {
+      "predictor": "phase_stability",
+      "n_configs": 24,
+      "spearman_rho": 0.3991304430917209,
+      "spearman_p": 0.053344956990288385,
+      "pearson_r": 0.2251165102809271,
+      "pearson_p": 0.29022927865389203
+    },
+    {
+      "predictor": "magnitude_cv",
+      "n_configs": 24,
+      "spearman_rho": -0.37816954454861085,
+      "spearman_p": 0.0684411420334244,
+      "pearson_r": -0.5650713239109516,
+      "pearson_p": 0.004012437829999309
+    },
+    {
+      "predictor": "snr",
+      "n_configs": 24,
+      "spearman_rho": 0.41485111699905347,
+      "spearman_p": 0.04382813822854885,
+      "pearson_r": 0.3576452620819264,
+      "pearson_p": 0.08619040098148269
+    },
+    {
+      "predictor": "distortion_phase",
+      "n_configs": 24,
+      "spearman_rho": -0.3991304430917209,
+      "spearman_p": 0.053344956990288385,
+      "pearson_r": -0.22554167885596835,
+      "pearson_p": 0.28929499446898504
+    },
+    {
+      "predictor": "distortion_magnitude",
+      "n_configs": 24,
+      "spearman_rho": -0.411357633908535,
+      "spearman_p": 0.04581808796458809,
+      "pearson_r": -0.5330193435198853,
+      "pearson_p": 0.007320934876228675
+    }
+  ],
+  "correlations_all_configs": [
+    {
+      "predictor": "predictor_magnitude_over_phase",
+      "n_configs": 48,
+      "spearman_rho": -0.3021216697021439,
+      "spearman_p": 0.03688528871696727,
+      "pearson_r": -0.07537030918020285,
+      "pearson_p": 0.6106530655931779
+    },
+    {
+      "predictor": "predictor_phase_over_cartesian",
+      "n_configs": 48,
+      "spearman_rho": 0.232852630164249,
+      "spearman_p": 0.11122631695420947,
+      "pearson_r": 0.41774768775776916,
+      "pearson_p": 0.003133367472602776
+    },
+    {
+      "predictor": "angular_radial_ratio",
+      "n_configs": 48,
+      "spearman_rho": 0.15940028392484987,
+      "spearman_p": 0.27917049946366435,
+      "pearson_r": 0.18519680402390465,
+      "pearson_p": 0.20759938227910138
+    },
+    {
+      "predictor": "phase_stability",
+      "n_configs": 48,
+      "spearman_rho": 0.3139109885882013,
+      "spearman_p": 0.029798302673314223,
+      "pearson_r": 0.19487196857355482,
+      "pearson_p": 0.18441286117702643
+    },
+    {
+      "predictor": "magnitude_cv",
+      "n_configs": 48,
+      "spearman_rho": -0.48955554139291824,
+      "spearman_p": 0.00041338966317721666,
+      "pearson_r": -0.6001374658132729,
+      "pearson_p": 6.526246214012544e-06
+    },
+    {
+      "predictor": "snr",
+      "n_configs": 48,
+      "spearman_rho": 0.4107246579658708,
+      "spearman_p": 0.003734855580691297,
+      "pearson_r": 0.4323545878491292,
+      "pearson_p": 0.002148586097449246
+    },
+    {
+      "predictor": "distortion_phase",
+      "n_configs": 48,
+      "spearman_rho": -0.31217247151744626,
+      "spearman_p": 0.030766007259068927,
+      "pearson_r": -0.1954481572159011,
+      "pearson_p": 0.1830930653750142
+    },
+    {
+      "predictor": "distortion_magnitude",
+      "n_configs": 48,
+      "spearman_rho": -0.5204142193988196,
+      "spearman_p": 0.0001496839323299303,
+      "pearson_r": -0.5409072116286213,
+      "pearson_p": 7.21001071189635e-05
+    }
+  ],
+  "linear_predictor_evaluation": [
+    {
+      "predictor": "predictor_magnitude_over_phase",
+      "intercept": 0.018387680729771583,
+      "slope": -2.4021901671314343e-12,
+      "r2_train": 0.014650776480928052,
+      "n_holdout": 24,
+      "r2_holdout": -0.008309879682539822,
+      "mean_abs_error": 0.021048688335810795,
+      "rank_correlation": -0.4556521739130434,
+      "sign_agreement": 0.7083333333333334
+    },
+    {
+      "predictor": "predictor_phase_over_cartesian",
+      "intercept": 0.001999063324377985,
+      "slope": 0.018340928264301413,
+      "r2_train": 0.14022859701604984,
+      "n_holdout": 24,
+      "r2_holdout": 0.2077766554697993,
+      "mean_abs_error": 0.018365182313529096,
+      "rank_correlation": 0.528695652173913,
+      "sign_agreement": 0.7083333333333334
+    },
+    {
+      "predictor": "angular_radial_ratio",
+      "intercept": 0.015995660315368573,
+      "slope": 2.8710826883219096e-14,
+      "r2_train": 0.0234841788181398,
+      "n_holdout": 24,
+      "r2_holdout": -0.04030521629411865,
+      "mean_abs_error": 0.019914874854046003,
+      "rank_correlation": 0.2217391304347826,
+      "sign_agreement": 0.7083333333333334
+    },
+    {
+      "predictor": "phase_stability",
+      "intercept": -0.050313456537592734,
+      "slope": 0.07373809659133752,
+      "r2_train": 0.05067744320106271,
+      "n_holdout": 24,
+      "r2_holdout": -0.1570617878541507,
+      "mean_abs_error": 0.01979318199498258,
+      "rank_correlation": 0.33652173913043476,
+      "sign_agreement": 0.6666666666666666
+    },
+    {
+      "predictor": "magnitude_cv",
+      "intercept": 0.034513255706616265,
+      "slope": -0.07078953720253023,
+      "r2_train": 0.31930560110647555,
+      "n_holdout": 24,
+      "r2_holdout": 0.15263232569701068,
+      "mean_abs_error": 0.01901234758486441,
+      "rank_correlation": -0.6313043478260869,
+      "sign_agreement": 0.6666666666666666
+    },
+    {
+      "predictor": "snr",
+      "intercept": 0.008723378812181479,
+      "slope": 0.0002388082954687305,
+      "r2_train": 0.12791013348964986,
+      "n_holdout": 24,
+      "r2_holdout": 0.24381017372766034,
+      "mean_abs_error": 0.01588052592701859,
+      "rank_correlation": 0.568695652173913,
+      "sign_agreement": 0.7083333333333334
+    },
+    {
+      "predictor": "distortion_phase",
+      "intercept": 0.02343949951755489,
+      "slope": -0.03688662629489167,
+      "r2_train": 0.05086904890116872,
+      "n_holdout": 24,
+      "r2_holdout": -0.1575415535217377,
+      "mean_abs_error": 0.019805207168208407,
+      "rank_correlation": -0.33652173913043476,
+      "sign_agreement": 0.6666666666666666
+    },
+    {
+      "predictor": "distortion_magnitude",
+      "intercept": 0.028642504618060196,
+      "slope": -0.17692731263934136,
+      "r2_train": 0.28410962056636957,
+      "n_holdout": 24,
+      "r2_holdout": -0.13123634307044263,
+      "mean_abs_error": 0.021176423621435292,
+      "rank_correlation": -0.6721739130434782,
+      "sign_agreement": 0.75
+    }
+  ]
+}

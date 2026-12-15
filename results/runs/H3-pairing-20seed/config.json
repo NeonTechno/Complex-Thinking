@@ -1,0 +1,56 @@
+{
+  "experiment": "H3_feature_pairing",
+  "datasets": [
+    "conflict",
+    "distractors"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "pairing_models": [
+    "complex",
+    "complex_phase"
+  ],
+  "unpaired_models": [
+    "real",
+    "real_matched"
+  ],
+  "random_pairing_seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 100,
+  "width": 32,
+  "depth": 2,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "processor": "",
+    "cuda_available": false,
+    "git_commit": "ad89354f61d7aad6db08cbfd27dd3c64bb30c281",
+    "timestamp_utc": "2026-12-06T14:12:32Z"
+  }
+}

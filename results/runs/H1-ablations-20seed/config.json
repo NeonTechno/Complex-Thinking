@@ -1,0 +1,69 @@
+{
+  "experiment": "H1_radial_angular_noise",
+  "models": [
+    "complex",
+    "complex_phase",
+    "real_matched",
+    "complex_input_zero_phase",
+    "complex_input_random_phase",
+    "complex_input_shuffle_phase",
+    "complex_input_magnitude",
+    "real_polar_phase_only",
+    "real_polar_magnitude_only"
+  ],
+  "datasets": [
+    "two_moons",
+    "spiral"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "noise_types": [
+    "radial",
+    "angular",
+    "combined",
+    "cartesian"
+  ],
+  "noise_levels": {
+    "very_low": 0.01,
+    "moderate": 0.1,
+    "high": 0.5,
+    "extreme": 1.0
+  },
+  "train_noise": 0.15,
+  "epochs": 100,
+  "width": 32,
+  "depth": 2,
+  "learning_rate": 0.001,
+  "n_samples": 2400,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "processor": "",
+    "cuda_available": false,
+    "git_commit": "26649a1138df5bdb0d9476dca2addae3a694d82b",
+    "timestamp_utc": "2026-12-06T14:16:44Z"
+  }
+}

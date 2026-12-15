@@ -1,0 +1,89 @@
+{
+  "experiment": "H4_real_world_signals",
+  "dataset": "GunPoint (UCR Time Series Archive)",
+  "source": "https://timeseriesclassification.com/ ; mirror github.com/ubaidur404786/edge32_gunpoint",
+  "licence": "UCR archive: free for research use; cite Dau et al. 2019 (arXiv:1909.09951)",
+  "representation_models": {
+    "raw_real": [
+      "raw",
+      "real"
+    ],
+    "raw_real_matched": [
+      "raw",
+      "real_matched"
+    ],
+    "stft_mag": [
+      "magnitude",
+      "real"
+    ],
+    "stft_mag_matched": [
+      "magnitude",
+      "real_matched"
+    ],
+    "stft_complex": [
+      "complex",
+      "complex"
+    ],
+    "stft_polar": [
+      "complex",
+      "complex_phase"
+    ],
+    "stft_phase_only": [
+      "complex",
+      "complex_phase_only"
+    ],
+    "stft_mag_only": [
+      "complex",
+      "complex_input_zero_phase"
+    ],
+    "stft_real_polar": [
+      "complex",
+      "real_polar"
+    ],
+    "stft_learned": [
+      "complex",
+      "complex_learned_pairing"
+    ]
+  },
+  "stft": {
+    "nperseg": 32,
+    "hop": 8
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "epochs": 300,
+  "width": 16,
+  "depth": 2,
+  "learning_rate": 0.001,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "platform": "Linux-6.18.62-x86_64-with-glibc2.41",
+    "processor": "",
+    "cuda_available": false,
+    "git_commit": "26649a1138df5bdb0d9476dca2addae3a694d82b",
+    "timestamp_utc": "2026-12-06T14:15:06Z"
+  }
+}

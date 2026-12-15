@@ -1,0 +1,10 @@
+model,parameters,mean_training_seconds_per_fit,n_rows
+complex,2434,0.7610149999999999,680
+complex_input_magnitude,2434,0.7629975,680
+complex_input_random_phase,2434,0.7725875,680
+complex_input_shuffle_phase,2434,0.7707250000000001,680
+complex_input_zero_phase,2434,0.7769275,680
+complex_phase,2498,1.2732249999999998,680
+real_matched,2394,0.19066999999999998,680
+real_polar_magnitude_only,4418,0.2281925,680
+real_polar_phase_only,4482,0.24001499999999998,680

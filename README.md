@@ -166,6 +166,24 @@ Executed-run metrics, statistical tests and the research report live in
 `figures/experiment_g/`, and the drivers in `experiments/run_experiment_g.py`
 plus `experiments/experiment_g/config.yaml`.
 
+## Experiment H — Phase Geometry, Noise Anisotropy & Learned Representations (research branch)
+
+Experiment H extends Experiment F's phase-geometry findings: it separates
+radial from angular noise under energy-matched calibration, searches for a
+noise-geometry statistic that predicts when phase-aware representations help,
+tests feature pairing in higher dimensions, validates on a real-world
+signal dataset (UCR GunPoint via STFT), probes transformation generalisation
+and visualises latent phase/magnitude dynamics with circular statistics.
+
+This is a research investigation, not an established result. The protocol and
+noise-geometry mathematics are documented in
+[docs/EXPERIMENT_H.md](docs/EXPERIMENT_H.md); executed-run metrics, the
+noise-math verification record and the research report live in
+`results/experiment_h/` (see `RESEARCH_REPORT.md` there), figures in
+`figures/experiment_h/`, drivers in `experiments/experiment_h/`, and the
+reusable modules in `src/complex_thinking/` (`circular.py`,
+`noise_geometry.py`, `pairing.py`, `signals.py`).
+
 ## Status
 
 **Status:** Executed research programme (2026-12-04 experiment cycle) + unified lab expansion

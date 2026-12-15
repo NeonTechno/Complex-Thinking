@@ -1,0 +1,11 @@
+model,parameters,mean_training_seconds_per_fit,n_rows
+raw_real,5954,0.20292,20
+raw_real_matched,3098,0.190125,20
+stft_complex,11554,0.594215,20
+stft_learned,474634,1.9574749999999999,20
+stft_mag,12034,0.22730500000000003,20
+stft_mag_matched,6139,0.218695,20
+stft_mag_only,11554,0.6093249999999999,20
+stft_phase_only,11554,0.610395,20
+stft_polar,11586,0.64239,20
+stft_real_polar,33794,0.43248,20
